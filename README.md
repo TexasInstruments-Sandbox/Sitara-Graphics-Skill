@@ -1,14 +1,14 @@
 # Sitara Graphics Skills
 
-Create graphics for Texas Instruments Sitara board guides, software demos, and videos. Each skill comes with its own instructions and reference assets.
+Create graphics for Texas Instruments Sitara board guides, software demos, web pages, and videos. Each skill comes with its own instructions and reference assets.
 
 <a name="boot-mode-dip-switch-instructions"></a>
 
 | Hardware | Software | Web |
 | --- | --- | --- |
-| [![USB-C power and LED sequence on the TMDS62LEVM](examples/tmds62levm-led-check.gif)](examples/hardware/README.md#apply-power-and-check-the-leds)<br>[![TMDS62LEVM boot switches to enable UART backup](examples/tmds62levm-add-uart-backup.svg)](examples/hardware/README.md#boot-mode-dip-switch-instructions) | [![Linux and Zephyr consoles](examples/software/tmds62levm-terminal.svg)](examples/software/) | [![Sitara demo thumbnail](skills/sitara-thumbnail-generator/assets/reference.png)](examples/web/) |
-| **[EVM graphics](skills/evm-graphics/SKILL.md)** draws boot switches, connectors, and LED states for a specific board revision. | **[Terminal graphics](skills/terminal-graphics/SKILL.md)** turns a transcript into a still or a typing animation, with one or two consoles. | **[Sitara Thumbnail Generator](skills/sitara-thumbnail-generator/SKILL.md)** turns a video still and exact headline into a branded 1280 × 720 YouTube thumbnail. |
-| [Boot switches](examples/hardware/README.md#boot-mode-dip-switch-instructions) · [Setup animations](examples/hardware/README.md#tmds62levm-setup-animations) | [Terminal examples](examples/software/) · [Play the animation](examples/software/tmds62levm-terminal-typing.gif) | [Thumbnail gallery](examples/web/) · [Reusable prompt](skills/sitara-thumbnail-generator/references/prompt-template.txt) |
+| [![USB-C power and LED sequence on the TMDS62LEVM](examples/tmds62levm-led-check.gif)](examples/hardware/README.md#apply-power-and-check-the-leds)<br>[![TMDS62LEVM boot switches to enable UART backup](examples/tmds62levm-add-uart-backup.svg)](examples/hardware/README.md#boot-mode-dip-switch-instructions) | [![Linux and Zephyr consoles](examples/software/tmds62levm-terminal.svg)](examples/software/) | [![Sitara demo thumbnail](skills/sitara-thumbnail-generator/assets/reference.png)](examples/web/README.md#sitara-demo-thumbnails) |
+| **[EVM graphics](skills/evm-graphics/SKILL.md)** draws boot switches, connectors, and LED states for a specific board revision. | **[Terminal graphics](skills/terminal-graphics/SKILL.md)** turns a transcript into a still or a typing animation, with one or two consoles. | The **[Web banners](skills/sitara-web-banners/SKILL.md)** skill pairs board photos with projected terminals. **[Sitara Thumbnail Generator](skills/sitara-thumbnail-generator/SKILL.md)** creates branded 1280 × 720 YouTube thumbnails. |
+| [Boot switches](examples/hardware/README.md#boot-mode-dip-switch-instructions) · [Setup animations](examples/hardware/README.md#tmds62levm-setup-animations) | [Terminal examples](examples/software/) · [Play the animation](examples/software/tmds62levm-terminal-typing.gif) | [Banner gallery](examples/web/README.md#sitara-web-banners) · [Thumbnail gallery](examples/web/README.md#sitara-demo-thumbnails) · [Thumbnail prompt](skills/sitara-thumbnail-generator/references/prompt-template.txt) |
 
 ## Use a skill
 
@@ -16,7 +16,13 @@ Create graphics for Texas Instruments Sitara board guides, software demos, and v
 git clone https://github.com/TexasInstruments-Sandbox/Sitara-Graphics-Skill.git
 ```
 
-Copy the individual folder from `skills/` into your agent’s skills directory, or point your agent to the folder’s `SKILL.md`. Keep the scripts, assets, and references together. The hardware and terminal galleries include commands you can run yourself. The thumbnail generator uses an image editor or generator that accepts reference images.
+Copy the individual folder from `skills/` into your agent’s skills directory, or point your agent to the folder’s `SKILL.md`. Keep the scripts, assets, and references together. The hardware, terminal, and web banner galleries include commands you can run yourself. The thumbnail generator uses an image editor or generator that accepts reference images.
+
+## Sitara web banners
+
+[![Two simulated Linux terminals tilted to match the Sitara AM6254 processor on the BeagleBone Black Wireless 2](skills/sitara-web-banners/examples/closeup.png)](examples/web/README.md#sitara-web-banners)
+
+[Browse five banner designs](examples/web/README.md#sitara-web-banners) · [Open the clean background](skills/sitara-web-banners/assets/am625/clean.png) · [Render your own session](skills/sitara-web-banners/references/banners.md)
 
 ## Animated examples
 

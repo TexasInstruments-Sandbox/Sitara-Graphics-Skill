@@ -1,0 +1,29 @@
+{
+  "background": "bench.png",
+  "layout": "socketcan",
+  "description": "Simulated Linux SocketCAN setup and four illustrative CAN frames on the virtual vcan0 interface.",
+  "panels": [
+    {
+      "title": "TI AM625  —  Linux",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "uname -sm"},
+        {"output": "Linux aarch64"},
+        {"prompt": "root@am625:~# ", "command": "modprobe vcan"},
+        {"prompt": "root@am625:~# ", "command": "ip link add vcan0 type vcan"},
+        {"prompt": "root@am625:~# ", "command": "ip link set vcan0 up"},
+        {"prompt": "root@am625:~# ", "command": ""}
+      ]
+    },
+    {
+      "title": "SocketCAN  —  candump",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "candump -n 4 vcan0"},
+        {"output": "  vcan0  181   [4]  8C 09 20 03"},
+        {"output": "  vcan0  281   [4]  B4 00 01 00"},
+        {"output": "  vcan0  181   [4]  8D 09 21 03"},
+        {"output": "  vcan0  281   [4]  B6 00 01 00"},
+        {"prompt": "root@am625:~# ", "command": ""}
+      ]
+    }
+  ]
+}

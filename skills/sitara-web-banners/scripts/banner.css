@@ -1,0 +1,77 @@
+/* One rem is one design unit on a 1960 × 840 canvas. */
+:root { font-size: calc(100vw / 1960); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0c0f; }
+main {
+  position: relative;
+  aspect-ratio: 7 / 3;
+  overflow: hidden;
+  font-family: "Roboto Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+  color: #edf6f8;
+  --rim: #8eebef;
+  --light: #53ecff70;
+  --glass: #03151bda;
+  --title: #20424d8f;
+}
+img { display: block; width: 100%; height: 100%; }
+.htop {
+  --rim: #ff755f;
+  --light: #ff331db8;
+  --glass: #090e15cf;
+  --title: #53292e88;
+}
+.closeup {
+  --rim: #e5e7eb;
+  --light: #ff847269;
+  --glass: #0b1117dd;
+  --title: #55525a74;
+}
+section {
+  position: absolute;
+  transform: var(--projection);
+  transform-origin: top left;
+  border: 1.4rem solid color-mix(in srgb, var(--rim) 65%, transparent);
+  border-radius: 17rem;
+  background: linear-gradient(115deg, #ffffff09, transparent 47%, #ffffff05), var(--glass);
+  backdrop-filter: blur(6rem);
+  box-shadow: 0 16rem 38rem #0005, 0 0 10rem var(--light),
+              0 10rem 28rem -10rem var(--light), inset 0 -2rem 7rem #ffffff10;
+  white-space: pre;
+  overflow: hidden;
+}
+header {
+  position: relative;
+  height: 51rem;
+  line-height: 51rem;
+  text-align: center;
+  font-size: 21rem;
+  color: #e2eaef;
+  background: var(--title);
+  border-bottom: 1rem solid #ffffff1c;
+}
+header::before {
+  content: "";
+  position: absolute;
+  left: 22rem;
+  top: 17rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: #ff625b;
+  box-shadow: 26rem 0 #ffbf3e, 52rem 0 #31ce65;
+}
+.rows {
+  height: calc(100% - 51rem);
+  padding: 16rem 28rem 20rem;
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-items: center;
+  line-height: 1.14;
+}
+.prompt, .meter { color: #98f394; }
+.label { color: #7deafa; }
+.value { color: #ffc66d; }
+.cursor::after { content: ""; display: inline-block; width: .52em; height: .8em; background: #e6faf8; }
+.columns, .columns + div { color: #031416; background: #58dfa0; }
+.columns + div { background: #4cc3d7; }
