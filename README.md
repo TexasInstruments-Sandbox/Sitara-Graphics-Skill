@@ -18,6 +18,16 @@ git clone https://github.com/TexasInstruments-Sandbox/Sitara-Graphics-Skill.git
 
 Copy the individual folder from `skills/` into your agent’s skills directory, or point your agent to the folder’s `SKILL.md`. Keep the scripts, assets, and references together. The hardware, terminal, and web banner galleries include commands you can run yourself. The thumbnail generator uses an image editor or generator that accepts reference images.
 
+## Product photography
+
+Turn board photographs into transparent PNGs with the [Sitara Product Photography skill](skills/sitara-product-photography/SKILL.md). These three finishes use the same BeagleBone Black Wireless 2 photograph, crop and transparency.
+
+| Natural | Even lighting | Marketing contrast |
+| :---: | :---: | :---: |
+| [![USB-side view with the original exposure](skills/sitara-product-photography/assets/usb.png)](skills/sitara-product-photography/assets/usb.png) | [![Gentle fill on dark areas of the board](examples/hardware/photos/usb-even.png)](examples/hardware/photos/usb-even.png) | [![Deeper blacks and brighter connector highlights](examples/hardware/photos/usb-marketing.png)](examples/hardware/photos/usb-marketing.png) |
+
+[View the other angles](examples/hardware/README.md#product-photography) · [Prepare a mask](skills/sitara-product-photography/references/photography.md#choose-a-source-and-a-mask) · [Inspect and remove dust](skills/sitara-product-photography/references/photography.md#review-and-repair)
+
 ## Sitara web banners
 
 [![Two simulated Linux terminals tilted to match the Sitara AM6254 processor on the BeagleBone Black Wireless 2](skills/sitara-web-banners/examples/closeup.png)](examples/web/README.md#sitara-web-banners)

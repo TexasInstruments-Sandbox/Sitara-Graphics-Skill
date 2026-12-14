@@ -1,5 +1,28 @@
 # Hardware examples
 
+## Product photography
+
+These transparent PNGs show a BeagleBone Black Wireless 2 with a Sitara AM6254. Each angle comes from a different photograph. The examples are reduced previews of the retouched board. Keep the original full-resolution photographs for production.
+
+| Overhead | Ethernet side | USB side | Low angle |
+| :---: | :---: | :---: | :---: |
+| [<img src="photos/overhead.png" alt="Overhead view with all four mounting holes" height="170">](photos/overhead.png) | [![Ethernet and power facing the camera](photos/ethernet.png)](photos/ethernet.png) | [![USB connector and processor in a three-quarter view](../../skills/sitara-product-photography/assets/usb.png)](../../skills/sitara-product-photography/assets/usb.png) | [![Low view of the USB shield and headers](photos/low.png)](photos/low.png) |
+
+To compare finishes, start in the repository root with Node.js 22 or later. The example input is already isolated and retouched. The first command after installation creates a full-size dust inspection and a light and dark background check. The second exports all three finishes without changing any suspected specks.
+
+```sh
+cd skills/sitara-product-photography
+npm ci
+node scripts/render_product.mjs assets/usb.png --scan inspection
+node scripts/render_product.mjs assets/usb.png --look all --output products
+```
+
+| Natural | Even lighting | Marketing contrast |
+| :---: | :---: | :---: |
+| [![Natural connector finish](../../skills/sitara-product-photography/assets/usb.png)](../../skills/sitara-product-photography/assets/usb.png) | [![More visible detail in the shadows](photos/usb-even.png)](photos/usb-even.png) | [![Black PCB with stronger contrast](photos/usb-marketing.png)](photos/usb-marketing.png) |
+
+[Product photography skill](../../skills/sitara-product-photography/SKILL.md) · [Remove a backdrop, review dust and export details](../../skills/sitara-product-photography/references/photography.md)
+
 ## Boot-mode DIP switch instructions
 
 Generate editable SVG diagrams and Markdown ON/OFF checklists. Each diagram preserves the board revision’s bank sizes, switch order, package orientation and printed `ON` markings.

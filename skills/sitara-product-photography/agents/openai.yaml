@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sitara Product Photography"
+  short_description: "Prepare transparent board photos for docs and marketing"
+  default_prompt: "Use $sitara-product-photography to turn my board photos into high-resolution transparent PNGs with clean connectors, authentic markings and consistent lighting."
