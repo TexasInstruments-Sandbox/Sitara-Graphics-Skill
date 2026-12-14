@@ -1,0 +1,33 @@
+{
+  "background": "bench.png",
+  "layout": "python",
+  "description": "BeagleBone Black Wireless 2 with simulated Linux and Python sessions reporting CPU architecture and core count.",
+  "panels": [
+    {
+      "title": "TI AM625  —  bash",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "uname -sm"},
+        {"output": "Linux aarch64"},
+        {"prompt": "root@am625:~# ", "command": "lscpu -e=CPU,CORE,ONLINE"},
+        {"output": "CPU CORE ONLINE"},
+        {"output": "  0    0    yes"},
+        {"output": "  1    1    yes"},
+        {"output": "  2    2    yes"},
+        {"output": "  3    3    yes"},
+        {"prompt": "root@am625:~# ", "command": ""}
+      ]
+    },
+    {
+      "title": "python3",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "python3 -q"},
+        {"prompt": ">>> ", "command": "import os, platform"},
+        {"prompt": ">>> ", "command": "platform.machine()"},
+        {"output": "'aarch64'"},
+        {"prompt": ">>> ", "command": "os.cpu_count()"},
+        {"output": "4"},
+        {"prompt": ">>> ", "command": ""}
+      ]
+    }
+  ]
+}

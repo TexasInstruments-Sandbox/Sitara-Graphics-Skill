@@ -1,0 +1,33 @@
+{
+  "background": "lab.png",
+  "layout": "htop",
+  "description": "Tux and a BeagleBone Black Wireless 2 with a simulated four-core Linux htop session.",
+  "panels": [
+    {
+      "title": "TI AM625  —  htop",
+      "lines": [
+        {"output": "0 [||||||||||||     39.0%]   Tasks: 72, 106 thr, 2 running"},
+        {"output": "1 [||||||||         26.0%]   Load average: 0.68 0.52 0.37"},
+        {"output": "2 [||||||           19.0%]   Uptime: 02:17:05"},
+        {"output": "3 [||||             13.0%]"},
+        {"output": ""},
+        {"output": "  PID USER      PRI  NI   VIRT    RES  S  CPU%  Command"},
+        {"output": "  842 root       20   0   142M  32480  R  32.0  python3"},
+        {"output": "  527 weston     20   0   238M  28624  S  22.0  weston"},
+        {"output": "  938 root       20   0  10224   4376  R   4.0  htop"},
+        {"output": "  484 mqtt       20   0  15428   7924  S   1.0  mosquitto"},
+        {"output": "    1 root       20   0  26272  11980  S   0.0  systemd"}
+      ]
+    },
+    {
+      "title": "bash",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "uname -sm"},
+        {"output": "Linux aarch64"},
+        {"prompt": "root@am625:~# ", "command": "nproc"},
+        {"output": "4"},
+        {"prompt": "root@am625:~# ", "command": ""}
+      ]
+    }
+  ]
+}

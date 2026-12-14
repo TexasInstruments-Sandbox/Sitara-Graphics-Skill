@@ -1,0 +1,31 @@
+{
+  "background": "clean.png",
+  "layout": "closeup",
+  "description": "Sitara AM6254 close-up with simulated Linux terminals showing four Cortex-A53 cores and 64-bit userspace.",
+  "panels": [
+    {
+      "title": "TI AM625  —  bash",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "lscpu | head -n 7"},
+        {"output": "Architecture:          aarch64"},
+        {"output": "CPU op-mode(s):        32-bit, 64-bit"},
+        {"output": "Byte Order:            Little Endian"},
+        {"output": "CPU(s):                4"},
+        {"output": "On-line CPU(s) list:   0-3"},
+        {"output": "Vendor ID:             ARM"},
+        {"output": "Model name:            Cortex-A53"},
+        {"prompt": "root@am625:~# ", "command": ""}
+      ]
+    },
+    {
+      "title": "bash",
+      "lines": [
+        {"prompt": "root@am625:~# ", "command": "uname -sm"},
+        {"output": "Linux aarch64"},
+        {"prompt": "root@am625:~# ", "command": "getconf LONG_BIT"},
+        {"output": "64"},
+        {"prompt": "root@am625:~# ", "command": ""}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sitara Web Banners"
+  short_description: "Build wide Sitara banners from board photos and terminal text"
+  default_prompt: "Use $sitara-web-banners to turn my board photo and transcript into a web banner with matched terminal angles and a clean copy."
