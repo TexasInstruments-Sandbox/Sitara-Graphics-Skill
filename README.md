@@ -1,6 +1,6 @@
 # Sitara Graphics Skills
 
-Create graphics for Texas Instruments Sitara board guides, software demos, web pages, and videos. Each skill comes with its own instructions and reference assets.
+Create graphics for Texas Instruments Sitara board guides, software demos, web pages, desktop wallpapers, and videos. Each skill comes with its own instructions and reference assets.
 
 <a name="boot-mode-dip-switch-instructions"></a>
 
@@ -23,6 +23,18 @@ Copy the individual folder from `skills/` into your agent’s skills directory, 
 [![Two simulated Linux terminals tilted to match the Sitara AM6254 processor on the BeagleBone Black Wireless 2](skills/sitara-web-banners/examples/closeup.png)](examples/web/README.md#sitara-web-banners)
 
 [Browse five banner designs](examples/web/README.md#sitara-web-banners) · [Open the clean background](skills/sitara-web-banners/assets/am625/clean.png) · [Render your own session](skills/sitara-web-banners/references/banners.md)
+
+### Linux terminal styles
+
+The [terminal graphics](skills/terminal-graphics/SKILL.md) and [web banner](skills/sitara-web-banners/SKILL.md) skills share a Linux default with window controls on the right. Keep the transcript and switch desktops with `--desktop kde`, `--desktop gnome`, or `--desktop xfce`.
+
+[![Linux, KDE Plasma, GNOME and Xfce window controls](skills/sitara-web-banners/examples/desktop-styles.png)](examples/software/README.md#desktop-styles)
+
+## Desktop wallpapers
+
+The [Sitara Wallpaper Generator](skills/sitara-wallpaper-generator/SKILL.md) crops a board photo to a desktop resolution and removes isolated dust. Review candidate spots before retouching fine lettering, solder joints and traces. The default output is a 3840 × 2160 PNG.
+
+[![A clean Sitara AM6254 close-up with space for desktop icons on the left](skills/sitara-wallpaper-generator/assets/am625-wallpaper.png)](examples/web/README.md#desktop-wallpapers)
 
 ## Animated examples
 

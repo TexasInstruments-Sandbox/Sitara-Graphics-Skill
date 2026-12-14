@@ -9,7 +9,8 @@ Render from the supplied terminal text with [`scripts/render_terminal.py`](scrip
 
 1. Preserve the commands, prompts, output, spacing and line breaks. Use the explicit JSON input for multiple panes, unusual prompts, or output that looks like a prompt. Label simulated sessions as simulated.
 2. Use a static SVG for a complete transcript. Add `--animate` to type commands and reveal output by row. Set `--cursor` for a steady cursor, a blink, or no cursor according to the intended display.
-3. Inspect the exported SVG at the intended display size. Check indentation, ASCII or box-drawing alignment, pane titles, and the complete output. Preview the playback when exporting an animation.
+3. Use the default Linux title bar for a generic terminal. Match a requested desktop with `--desktop kde`, `--desktop gnome` or `--desktop xfce`. Both panes use the same desktop.
+4. Inspect the exported SVG at the intended display size. Check indentation, ASCII or box-drawing alignment, pane titles, and the complete output. Preview the playback when exporting an animation.
 
 Run from this skill folder:
 

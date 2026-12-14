@@ -14,3 +14,19 @@ Add `--animate --cursor blink` for typed commands, or use `--format commands` if
 ![Simulated TMDS62LEVM Linux serial console and Zephyr log side by side](tmds62levm-terminal.svg)
 
 [Play the typing animation](tmds62levm-terminal-typing.gif) · [Animated SVG](tmds62levm-terminal-typing.svg) · [Editable session](../../skills/terminal-graphics/assets/tmds62levm/terminal-session.json)
+
+## Desktop styles
+
+The default Linux title bar has right-aligned controls. Choose a desktop for a single terminal, paired consoles, or an animation. You can save the style in a JSON session using the optional `desktop` field.
+
+| KDE Plasma | GNOME | Xfce |
+| --- | --- | --- |
+| [![Plasma-style console pair with blue accents and chevrons](terminal-kde.svg)](terminal-kde.svg) | [![GNOME-style consoles with a search button, menu and close button](terminal-gnome.svg)](terminal-gnome.svg) | [![Xfce-style consoles with beveled controls](terminal-xfce.svg)](terminal-xfce.svg) |
+
+```sh
+skill=skills/terminal-graphics
+python3 "$skill/scripts/render_terminal.py" "$skill/assets/tmds62levm/terminal-session.json" \
+  --desktop gnome --animate --cursor blink --output rendered/gnome-typing.svg
+```
+
+[Compare title bars](../../skills/sitara-web-banners/examples/desktop-styles.png) · [Terminal options](../../skills/terminal-graphics/references/terminal.md#desktop-style)

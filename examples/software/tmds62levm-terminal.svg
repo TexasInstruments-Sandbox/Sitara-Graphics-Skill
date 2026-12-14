@@ -2,8 +2,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1542" height="413" viewBox="0 0 1542 413" role="img" aria-labelledby="terminal-title terminal-desc" data-duration="0">
   <title id="terminal-title">Linux · A53 core 0 · ttyS0 (simulated) · Zephyr · A53 core 1 · console ring (simulated)</title>
   <desc id="terminal-desc">Linux · A53 core 0 · ttyS0 (simulated)
-root@am62lxx-evm:~# uname -srm
-Linux 6.18.38-ti aarch64
+root@am62lxx-evm:~# uname -sm
+Linux aarch64
 root@am62lxx-evm:~# nproc
 1
 root@am62lxx-evm:~# dmesg | grep psci
@@ -47,17 +47,22 @@ Hello World! am62l_evm/am62l3/a53
   <rect width="1542" height="413" rx="18" fill="url(#terminal-cool)" />
   <rect width="1542" height="413" rx="18" fill="url(#terminal-warm)" />
   <g transform="translate(24 24)">
-    <rect width="752" height="365" rx="13" fill="#0d1117" filter="url(#terminal-shadow)" />
-    <path d="M0 40 V13 Q0 0 13 0 H739 Q752 0 752 13 V40 Z" fill="#161b22" />
-    <rect width="752" height="365" rx="13" fill="none" stroke="#333c46" />
+    <rect width="752" height="365" rx="9" fill="#0d1117" filter="url(#terminal-shadow)" />
+    <path d="M0 40 V9 Q0 0 9 0 H743 Q752 0 752 9 V40 Z" fill="#161b22" />
+    <rect width="752" height="365" rx="9" fill="none" stroke="#333c46" />
     <line x1="0" x2="752" y1="40" y2="40" stroke="#333c46" />
-    <circle cx="22" cy="20.0" r="5" fill="#ff655c" />
-    <circle cx="41" cy="20.0" r="5" fill="#ffbd42" />
-    <circle cx="60" cy="20.0" r="5" fill="#38c955" />
-    <text x="376.0" y="25" fill="#a4adb7" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">Linux · A53 core 0 · ttyS0 (simulated)</text>
+    <g fill="none" stroke="#dee5ed" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="translate(731 20)">
+        <path d="M-61 4h10 M-32.5 -4.5h9v9h-9z" />
+        <path d="M-4 -4l8 8 M-4 4l8 -8" />
+      </g>
+      <rect x="13" y="12" width="20" height="16" rx="3" stroke="#c0d1df" fill="none" />
+      <path d="M17 17l3 3 -3 3 M23 23h5" />
+    </g>
+    <text x="376.0" y="25" fill="#e2e8ef" text-anchor="middle" font-family="system-ui,'Noto Sans','DejaVu Sans',sans-serif" font-size="15" font-weight="600">Linux · A53 core 0 · ttyS0 (simulated)</text>
     <g font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="20" font-variant-ligatures="none">
-      <text x="22" y="82" fill="#e0dfd8" xml:space="preserve" textLength="360" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">uname -srm</tspan></text>
-      <text x="22" y="111" fill="#e0dfd8" xml:space="preserve" textLength="288" lengthAdjust="spacingAndGlyphs">Linux 6.18.38-ti aarch64</text>
+      <text x="22" y="82" fill="#e0dfd8" xml:space="preserve" textLength="348" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">uname -sm</tspan></text>
+      <text x="22" y="111" fill="#e0dfd8" xml:space="preserve" textLength="156" lengthAdjust="spacingAndGlyphs">Linux aarch64</text>
       <text x="22" y="140" fill="#e0dfd8" xml:space="preserve" textLength="300" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">nproc</tspan></text>
       <text x="22" y="169" fill="#e0dfd8" xml:space="preserve" textLength="12" lengthAdjust="spacingAndGlyphs">1</text>
       <text x="22" y="198" fill="#e0dfd8" xml:space="preserve" textLength="444" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">dmesg | grep psci</tspan></text>
@@ -69,14 +74,19 @@ Hello World! am62l_evm/am62l3/a53
     </g>
   </g>
   <g transform="translate(802 24)">
-    <rect width="716" height="365" rx="13" fill="#0d1117" filter="url(#terminal-shadow)" />
-    <path d="M0 40 V13 Q0 0 13 0 H703 Q716 0 716 13 V40 Z" fill="#161b22" />
-    <rect width="716" height="365" rx="13" fill="none" stroke="#333c46" />
+    <rect width="716" height="365" rx="9" fill="#0d1117" filter="url(#terminal-shadow)" />
+    <path d="M0 40 V9 Q0 0 9 0 H707 Q716 0 716 9 V40 Z" fill="#161b22" />
+    <rect width="716" height="365" rx="9" fill="none" stroke="#333c46" />
     <line x1="0" x2="716" y1="40" y2="40" stroke="#333c46" />
-    <circle cx="22" cy="20.0" r="5" fill="#ff655c" />
-    <circle cx="41" cy="20.0" r="5" fill="#ffbd42" />
-    <circle cx="60" cy="20.0" r="5" fill="#38c955" />
-    <text x="358.0" y="25" fill="#a4adb7" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">Zephyr · A53 core 1 · console ring (simulated)</text>
+    <g fill="none" stroke="#dee5ed" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="translate(695 20)">
+        <path d="M-61 4h10 M-32.5 -4.5h9v9h-9z" />
+        <path d="M-4 -4l8 8 M-4 4l8 -8" />
+      </g>
+      <rect x="13" y="12" width="20" height="16" rx="3" stroke="#c0d1df" fill="none" />
+      <path d="M17 17l3 3 -3 3 M23 23h5" />
+    </g>
+    <text x="358.0" y="25" fill="#e2e8ef" text-anchor="middle" font-family="system-ui,'Noto Sans','DejaVu Sans',sans-serif" font-size="15" font-weight="600">Zephyr · A53 core 1 · console ring (simulated)</text>
     <g font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="20" font-variant-ligatures="none">
       <text x="22" y="82" fill="#e0dfd8" xml:space="preserve" textLength="456" lengthAdjust="spacingAndGlyphs">*** Booting Zephyr OS build v4.4.0 ***</text>
       <text x="22" y="111" fill="#e0dfd8" xml:space="preserve" textLength="396" lengthAdjust="spacingAndGlyphs">Hello World! am62l_evm/am62l3/a53</text>

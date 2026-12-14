@@ -22,6 +22,21 @@ Use `scripts/render_terminal.py` with Python 3.11 or later. It writes a self-con
 
 Each row is one line. Use an empty output string for a blank line. Tabs expand to eight-column stops. ANSI foreground colors in output are preserved for common 16-color, 256-color and RGB SGR sequences. For interactive programs such as `htop`, supply the visible text of a single frame. The [two-pane example](../assets/tmds62levm/terminal-session.json) contains excerpts from a simulated Linux and Zephyr session.
 
+## Desktop style
+
+Choose a single title bar style for both panes. The SVG draws the controls as vectors on the right, so the illustration works without an installed desktop theme or icon font. Switching styles preserves transcript formatting and playback. A JSON session can store a top-level `"desktop": "kde"` alongside `panels`. The command-line option takes precedence.
+
+| Option | Title bar |
+| --- | --- |
+| `--desktop linux` (default) | Dark header with an outlined terminal icon and simple minimize, maximize and close controls |
+| `--desktop kde` | Slate header with a blue accent, down and up chevrons, and close control |
+| `--desktop gnome` | Rounded graphite header with new tab, search, menu and circular close controls |
+| `--desktop xfce` | Blue-gray gradient with compact rectangular buttons |
+
+```sh
+python3 scripts/render_terminal.py transcript.txt --desktop kde --output terminal-kde.svg
+```
+
 ## Playback
 
 The default is a complete still with a steady block cursor. Add `--animate` to type command text and reveal each output row as a unit. `--speed 24` sets the typing rate in characters per second. Choose `--cursor none`, `steady` or `blink` independently. Save a still and an animated copy under separate filenames if the guide needs both.

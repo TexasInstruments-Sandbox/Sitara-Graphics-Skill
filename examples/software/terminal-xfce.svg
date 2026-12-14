@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1542" height="413" viewBox="0 0 1542 413" role="img" aria-labelledby="terminal-title terminal-desc" data-duration="0">
+  <title id="terminal-title">Linux · A53 core 0 · ttyS0 (simulated) · Zephyr · A53 core 1 · console ring (simulated)</title>
+  <desc id="terminal-desc">Linux · A53 core 0 · ttyS0 (simulated)
+root@am62lxx-evm:~# uname -sm
+Linux aarch64
+root@am62lxx-evm:~# nproc
+1
+root@am62lxx-evm:~# dmesg | grep psci
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+
+Zephyr · A53 core 1 · console ring (simulated)
+*** Booting Zephyr OS build v4.4.0 ***
+Hello World! am62l_evm/am62l3/a53
+[00:00:00.012,000] &lt;inf&gt; amp: console ring @ 0xeffff000
+[00:00:01.000,000] &lt;inf&gt; amp: heartbeat 1
+[00:00:02.000,000] &lt;inf&gt; amp: heartbeat 2
+[00:00:03.000,000] &lt;inf&gt; amp: heartbeat 3
+[00:00:03.250,000] &lt;inf&gt; amp: echo 56 B rtt 4.6 us</desc>
+  <defs>
+    <linearGradient id="xfce-header" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#536374" />
+      <stop offset="100%" stop-color="#344351" />
+    </linearGradient>
+    <linearGradient id="terminal-background" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090c10" />
+      <stop offset="100%" stop-color="#181e27" />
+    </linearGradient>
+    <radialGradient id="terminal-cool" cx="4%" cy="0%" r="64%">
+      <stop offset="0%" stop-color="#3263a0" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3263a0" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="terminal-warm" cx="96%" cy="100%" r="64%">
+      <stop offset="0%" stop-color="#a62a38" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#a62a38" stop-opacity="0" />
+    </radialGradient>
+    <filter id="terminal-shadow" x="-15%" y="-25%" width="130%" height="155%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity="0.42" />
+    </filter>
+    <style>
+@media (prefers-reduced-motion: reduce) {
+  .terminal-reveal, .terminal-cursor { opacity: 1 !important; }
+  .terminal-cursor { transform: translate(var(--rest-x), var(--rest-y)) !important; }
+}
+</style>
+  </defs>
+  <rect width="1542" height="413" rx="18" fill="url(#terminal-background)" />
+  <rect width="1542" height="413" rx="18" fill="url(#terminal-cool)" />
+  <rect width="1542" height="413" rx="18" fill="url(#terminal-warm)" />
+  <g transform="translate(24 24)">
+    <rect width="752" height="365" rx="5" fill="#0d1117" filter="url(#terminal-shadow)" />
+    <path d="M0 40 V5 Q0 0 5 0 H747 Q752 0 752 5 V40 Z" fill="url(#xfce-header)" />
+    <rect width="752" height="365" rx="5" fill="none" stroke="#333c46" />
+    <line x1="0" x2="752" y1="40" y2="40" stroke="#333c46" />
+    <g fill="none" stroke="#dee5ed" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="translate(731 20)">
+        <rect x="-66" y="-10" width="20" height="20" rx="2" stroke="#212f3b" fill="#495c70" stroke-width="1" />
+        <path d="M-65 8v-17h17" stroke="#8da1b3" stroke-width="1" />
+        <rect x="-38" y="-10" width="20" height="20" rx="2" stroke="#212f3b" fill="#495c70" stroke-width="1" />
+        <path d="M-37 8v-17h17" stroke="#8da1b3" stroke-width="1" />
+        <rect x="-10" y="-10" width="20" height="20" rx="2" stroke="#212f3b" fill="#495c70" stroke-width="1" />
+        <path d="M-9 8v-17h17" stroke="#8da1b3" stroke-width="1" />
+        <path d="M-61 4h10 M-32.5 -4.5h9v9h-9z" />
+        <path d="M-4 -4l8 8 M-4 4l8 -8" />
+      </g>
+      <rect x="13" y="12" width="20" height="16" rx="1" stroke="#c0d1df" fill="#296394" />
+      <path d="M17 17l3 3 -3 3 M23 23h5" />
+    </g>
+    <text x="376.0" y="25" fill="#e2e8ef" text-anchor="middle" font-family="system-ui,'Noto Sans','DejaVu Sans',sans-serif" font-size="15" font-weight="600">Linux · A53 core 0 · ttyS0 (simulated)</text>
+    <g font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="20" font-variant-ligatures="none">
+      <text x="22" y="82" fill="#e0dfd8" xml:space="preserve" textLength="348" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">uname -sm</tspan></text>
+      <text x="22" y="111" fill="#e0dfd8" xml:space="preserve" textLength="156" lengthAdjust="spacingAndGlyphs">Linux aarch64</text>
+      <text x="22" y="140" fill="#e0dfd8" xml:space="preserve" textLength="300" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">nproc</tspan></text>
+      <text x="22" y="169" fill="#e0dfd8" xml:space="preserve" textLength="12" lengthAdjust="spacingAndGlyphs">1</text>
+      <text x="22" y="198" fill="#e0dfd8" xml:space="preserve" textLength="444" lengthAdjust="spacingAndGlyphs"><tspan fill="#65d6cb">root@am62lxx-evm:~# </tspan><tspan fill="#f4ecd7">dmesg | grep psci</tspan></text>
+      <text x="22" y="227" fill="#e0dfd8" xml:space="preserve" textLength="672" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[    0.000000]</tspan><tspan> psci: probing for conduit method from DT.</tspan></text>
+      <text x="22" y="256" fill="#e0dfd8" xml:space="preserve" textLength="612" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[    0.000000]</tspan><tspan> psci: PSCIv1.1 detected in firmware.</tspan></text>
+      <text x="22" y="285" fill="#e0dfd8" xml:space="preserve" textLength="696" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[    0.000000]</tspan><tspan> psci: Using standard PSCI v0.2 function IDs</tspan></text>
+      <text x="22" y="314" fill="#e0dfd8" xml:space="preserve" textLength="648" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[    0.000000]</tspan><tspan> psci: Trusted OS migration not required</tspan></text>
+      <rect width="11" height="20" fill="#65d6cb" transform="translate(22 327)" style="--rest-x:22px;--rest-y:327px" class="terminal-cursor" />
+    </g>
+  </g>
+  <g transform="translate(802 24)">
+    <rect width="716" height="365" rx="5" fill="#0d1117" filter="url(#terminal-shadow)" />
+    <path d="M0 40 V5 Q0 0 5 0 H711 Q716 0 716 5 V40 Z" fill="url(#xfce-header)" />
+    <rect width="716" height="365" rx="5" fill="none" stroke="#333c46" />
+    <line x1="0" x2="716" y1="40" y2="40" stroke="#333c46" />
+    <g fill="none" stroke="#dee5ed" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="translate(695 20)">
+        <rect x="-66" y="-10" width="20" height="20" rx="2" stroke="#212f3b" fill="#495c70" stroke-width="1" />
+        <path d="M-65 8v-17h17" stroke="#8da1b3" stroke-width="1" />
+        <rect x="-38" y="-10" width="20" height="20" rx="2" stroke="#212f3b" fill="#495c70" stroke-width="1" />
+        <path d="M-37 8v-17h17" stroke="#8da1b3" stroke-width="1" />
+        <rect x="-10" y="-10" width="20" height="20" rx="2" stroke="#212f3b" fill="#495c70" stroke-width="1" />
+        <path d="M-9 8v-17h17" stroke="#8da1b3" stroke-width="1" />
+        <path d="M-61 4h10 M-32.5 -4.5h9v9h-9z" />
+        <path d="M-4 -4l8 8 M-4 4l8 -8" />
+      </g>
+      <rect x="13" y="12" width="20" height="16" rx="1" stroke="#c0d1df" fill="#296394" />
+      <path d="M17 17l3 3 -3 3 M23 23h5" />
+    </g>
+    <text x="358.0" y="25" fill="#e2e8ef" text-anchor="middle" font-family="system-ui,'Noto Sans','DejaVu Sans',sans-serif" font-size="15" font-weight="600">Zephyr · A53 core 1 · console ring (simulated)</text>
+    <g font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="20" font-variant-ligatures="none">
+      <text x="22" y="82" fill="#e0dfd8" xml:space="preserve" textLength="456" lengthAdjust="spacingAndGlyphs">*** Booting Zephyr OS build v4.4.0 ***</text>
+      <text x="22" y="111" fill="#e0dfd8" xml:space="preserve" textLength="396" lengthAdjust="spacingAndGlyphs">Hello World! am62l_evm/am62l3/a53</text>
+      <text x="22" y="140" fill="#e0dfd8" xml:space="preserve" textLength="660" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[00:00:00.012,000]</tspan><tspan> </tspan><tspan fill="#72cfc6">&lt;inf&gt;</tspan><tspan> amp: console ring @ 0xeffff000</tspan></text>
+      <text x="22" y="169" fill="#e0dfd8" xml:space="preserve" textLength="492" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[00:00:01.000,000]</tspan><tspan> </tspan><tspan fill="#72cfc6">&lt;inf&gt;</tspan><tspan> amp: heartbeat 1</tspan></text>
+      <text x="22" y="198" fill="#e0dfd8" xml:space="preserve" textLength="492" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[00:00:02.000,000]</tspan><tspan> </tspan><tspan fill="#72cfc6">&lt;inf&gt;</tspan><tspan> amp: heartbeat 2</tspan></text>
+      <text x="22" y="227" fill="#e0dfd8" xml:space="preserve" textLength="492" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[00:00:03.000,000]</tspan><tspan> </tspan><tspan fill="#72cfc6">&lt;inf&gt;</tspan><tspan> amp: heartbeat 3</tspan></text>
+      <text x="22" y="256" fill="#e0dfd8" xml:space="preserve" textLength="600" lengthAdjust="spacingAndGlyphs"><tspan fill="#8994a1">[00:00:03.250,000]</tspan><tspan> </tspan><tspan fill="#72cfc6">&lt;inf&gt;</tspan><tspan> amp: echo 56 B rtt 4.6 us</tspan></text>
+      <rect width="11" height="20" fill="#65d6cb" transform="translate(22 269)" style="--rest-x:22px;--rest-y:269px" class="terminal-cursor" />
+    </g>
+  </g>
+</svg>

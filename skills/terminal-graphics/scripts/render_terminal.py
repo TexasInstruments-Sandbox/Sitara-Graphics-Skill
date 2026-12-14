@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-from terminal_svg import columns, expand_tabs, render_svg
+from terminal_svg import DESKTOPS, columns, expand_tabs, render_svg
 
 
 # Recognize conventional prompts only at the start of a line. Arbitrary prompts
@@ -99,10 +99,9 @@ def text_panel(raw, title, command_prompt):
     return [{"title": row_text(title)[0], "lines": rows}]
 
 
-def manifest_panels(raw):
-    project = json.loads(raw)
-    if not isinstance(project, dict) or set(project) != {"panels"}:
-        raise ValueError("a terminal manifest must contain a panels list")
+def manifest_panels(project):
+    if not isinstance(project, dict) or set(project) not in ({"panels"}, {"panels", "desktop"}):
+        raise ValueError("a terminal manifest needs a panels list and may specify a desktop")
     panels = project["panels"]
     if not isinstance(panels, list) or not 1 <= len(panels) <= 2:
         raise ValueError("provide one or two terminal panels")
@@ -136,6 +135,8 @@ def main():
     parser.add_argument("--format", choices=("text", "commands", "json"),
                         help="default: json for .json files, otherwise text")
     parser.add_argument("--title", help="window title for text or commands (default: Terminal)")
+    parser.add_argument("--desktop", choices=DESKTOPS,
+                        help="window decoration for all panels (default: linux)")
     parser.add_argument("--prompt", help="prompt for a command list, including its trailing space (default: '$ ')")
     parser.add_argument("--animate", action="store_true", help="type commands and reveal output line by line")
     parser.add_argument("--cursor", choices=("none", "steady", "blink"), default="steady")
@@ -156,12 +157,16 @@ def main():
     try:
         data = sys.stdin.buffer.read() if args.input == "-" else source.read_bytes()
         raw = data.decode("utf-8-sig").replace("\r\n", "\n")
+        desktop = "linux"
         if kind == "json":
-            panels = manifest_panels(raw)
+            project = json.loads(raw)
+            panels = manifest_panels(project)
+            desktop = project.get("desktop", "linux")
         else:
             prompt = (args.prompt if args.prompt is not None else "$ ") if kind == "commands" else None
             panels = text_panel(raw, args.title or "Terminal", prompt)
-        svg = render_svg(panels, animate=args.animate, cursor=args.cursor, speed=args.speed)
+        svg = render_svg(panels, animate=args.animate, cursor=args.cursor, speed=args.speed,
+                         desktop=args.desktop or desktop)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(svg, encoding="utf-8")
     except (OSError, ValueError) as exc:

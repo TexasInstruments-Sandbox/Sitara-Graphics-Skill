@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sitara Wallpaper Generator"
+  short_description: "Frame board photos and remove dust for desktop wallpapers"
+  default_prompt: "Use $sitara-wallpaper-generator to make a clean 4K wallpaper from my board photo and check the chip lettering after dust removal."

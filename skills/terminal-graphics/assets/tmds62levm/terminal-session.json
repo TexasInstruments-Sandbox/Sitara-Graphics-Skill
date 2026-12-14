@@ -5,10 +5,10 @@
       "lines": [
         {
           "prompt": "root@am62lxx-evm:~# ",
-          "command": "uname -srm"
+          "command": "uname -sm"
         },
         {
-          "output": "Linux 6.18.38-ti aarch64"
+          "output": "Linux aarch64"
         },
         {
           "prompt": "root@am62lxx-evm:~# ",

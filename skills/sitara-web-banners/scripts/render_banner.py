@@ -19,6 +19,36 @@ LAYOUTS = {
     "socketcan": (10, (613, 46, 656, 350), (439, 350, 519, 328)),
 }
 
+# A single desktop applies to every window. The icons are inert vector paths,
+# so no installed symbol font or network resource can change the controls.
+DESKTOPS = {
+    "linux": ("terminal", "minimize", "maximize", "close"),
+    "kde": ("terminal", "down", "up", "close"),
+    "gnome": ("new-tab", "search", "menu", "close"),
+    "xfce": ("terminal", "minimize", "maximize", "close"),
+}
+ICONS = {
+    "terminal": "M5 6l6 6-6 6m8 0h6",
+    "minimize": "M5 18h14",
+    "maximize": "M5 5h14v14H5z",
+    "close": "M5 5l14 14M19 5L5 19",
+    "down": "M4 8l8 8 8-8",
+    "up": "M4 16l8-8 8 8",
+    "new-tab": "M3 4h18v16H3zM8 12h8m-4-4v8",
+    "search": "M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0zm-2 4 6 6",
+    "menu": "M4 6h16M4 12h16M4 18h16",
+}
+
+
+def header(title, desktop):
+    def icon(name):
+        return (f'<svg class="{name}" aria-hidden="true" viewBox="0 0 24 24">'
+                f'<path d="{ICONS[name]}"/></svg>')
+
+    app, *buttons = DESKTOPS[desktop]
+    return (f'<header>{icon(app)}<span class="caption">{escape(title)}</span>'
+            f'<span class="controls">{"".join(map(icon, buttons))}</span></header>')
+
 
 def projection(layout, angle):
     """Rotate with a top-down PCB, or keep the sides upright on oblique shots."""
@@ -68,7 +98,7 @@ def row(item):
     return len(text.expandtabs()) + (style == "cursor"), f'<div class="{style}">{markup}</div>'
 
 
-def window(panel, box, matrix):
+def window(panel, box, matrix, desktop):
     if not isinstance(panel, dict) or not isinstance(panel.get("lines"), list) or not panel["lines"]:
         raise ValueError("each window needs a nonempty lines list")
     title = line(panel.get("title", ""))
@@ -84,15 +114,15 @@ def window(panel, box, matrix):
     rows = [row(item) for item in panel["lines"]]
     columns = max(1, max(size for size, _ in rows))
     size = min(25.5, (width - 63) / (columns * .62), (height - 94) / (len(rows) * 1.17))
-    if size < 16 or len(title.expandtabs()) * 13 > width - 198:
+    if size < 16 or len(title.expandtabs()) * 12 > width - 246:
         raise ValueError(f"too much text in {title!r}, use a shorter excerpt or a larger window")
     content = "".join(html for _, html in rows)
     return (f'<section style="left:{x}rem;top:{y}rem;width:{width}rem;height:{height}rem">'
-            f'<header>{escape(title)}</header>'
+            f'{header(title, desktop)}'
             f'<div class="rows" style="font-size:{size:.3f}rem">{content}</div></section>')
 
 
-def document(scene, photo, layout, angle, clean):
+def document(scene, photo, layout, angle, clean, desktop):
     default_angle, *boxes = LAYOUTS[layout]
     matrix = projection(layout, scene.get("angle", default_angle) if angle is None else angle)
     windows = ""
@@ -100,7 +130,7 @@ def document(scene, photo, layout, angle, clean):
         panels = scene.get("panels")
         if not isinstance(panels, list) or not 1 <= len(panels) <= 2:
             raise ValueError("supply one or two panels, or use --clean")
-        windows = "".join(window(p, box, matrix) for p, box in zip(panels, boxes))
+        windows = "".join(window(p, box, matrix, desktop) for p, box in zip(panels, boxes))
     title = "Board photograph" if clean else line(scene.get("description", "Board and terminal"))
     css = Path(__file__).with_name("banner.css").read_text(encoding="utf-8")
     data = base64.b64encode(photo).decode("ascii")
@@ -108,7 +138,8 @@ def document(scene, photo, layout, angle, clean):
     return ('<!doctype html><html lang="en"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(title)}</title><style>{css}</style>'
-            f'<body><main class="{layout}" style="--projection:matrix({transform},0,0)">'
+            f'<body><main class="{layout}" data-desktop="{desktop}" '
+            f'style="--projection:matrix({transform},0,0)">'
             f'<img alt="" src="data:image/png;base64,{data}">{windows}</main></body></html>')
 
 
@@ -121,7 +152,7 @@ def screenshot(html, width, chrome):
             page.set_content(html)
             page.evaluate("document.images[0].decode()")
             page.evaluate("document.fonts.ready")
-            overflow = page.evaluate("""() => [...document.querySelectorAll('.rows')].some(
+            overflow = page.evaluate("""() => [...document.querySelectorAll('.rows,.caption')].some(
                 el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1
             )""")
             if overflow:
@@ -158,6 +189,9 @@ def render(args):
     layout = args.layout or scene.get("layout")
     if not isinstance(layout, str) or layout not in LAYOUTS:
         raise ValueError("choose a layout in the scene or with --layout")
+    desktop = args.desktop or scene.get("desktop", "linux")
+    if not isinstance(desktop, str) or desktop not in DESKTOPS:
+        raise ValueError("choose a desktop from " + ", ".join(DESKTOPS))
     background = args.background
     if background is None:
         name = scene.get("background")
@@ -179,7 +213,7 @@ def render(args):
     if ext == ".png" and args.clean and width == w:
         content = photo
     else:
-        html = document(scene, photo, layout, args.angle, args.clean)
+        html = document(scene, photo, layout, args.angle, args.clean, desktop)
         if ext == ".html":
             content = html.encode("utf-8")
         elif ext == ".png":
@@ -198,6 +232,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--background", type=Path, help="override the local 7:3 board PNG")
     parser.add_argument("--layout", choices=LAYOUTS)
+    parser.add_argument("--desktop", choices=DESKTOPS,
+                        help="override the scene's window controls (default: linux)")
     parser.add_argument("--angle", type=float, help="shared clockwise window angle in degrees")
     parser.add_argument("--clean", action="store_true", help="hide both terminals")
     parser.add_argument("--width", type=int, help="PNG width, defaults to the background width")

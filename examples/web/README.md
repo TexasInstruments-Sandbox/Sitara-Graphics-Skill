@@ -1,6 +1,6 @@
 # Web examples
 
-[Web banners](#sitara-web-banners) · [Demo thumbnails](#sitara-demo-thumbnails)
+[Web banners](#sitara-web-banners) · [Desktop wallpapers](#desktop-wallpapers) · [Demo thumbnails](#sitara-demo-thumbnails)
 
 ## Sitara web banners
 
@@ -34,7 +34,33 @@ python3 skills/sitara-web-banners/scripts/render_banner.py \
   skills/sitara-web-banners/assets/am625/socketcan.json --output rendered/industrial.html
 ```
 
+Both windows use the Linux style by default. Add `--desktop kde`, `--desktop gnome` or `--desktop xfce` to change the controls without changing the commands or angle.
+
+![Four Linux desktop title bars with the same terminal command](../../skills/sitara-web-banners/examples/desktop-styles.png)
+
 [Web banner skill](../../skills/sitara-web-banners/SKILL.md) · [Prepare a photo and edit the session](../../skills/sitara-web-banners/references/banners.md) · [Export a PNG](../../skills/sitara-web-banners/references/banners.md#render-a-png)
+
+## Desktop wallpapers
+
+[![A 16:9 desktop crop of the AM6254 with the chip lettering preserved](../../skills/sitara-wallpaper-generator/assets/am625-wallpaper.png)](../../skills/sitara-wallpaper-generator/assets/am625-wallpaper.png?raw=1)
+
+The example shows a 1920 × 1080 preview. The 4K original uses a right-aligned crop of the clean composition. Repairs target isolated particles, a fine fiber and a small dusty area on the memory package. The chip markings remain in the photograph.
+
+To try the [wallpaper skill](../../skills/sitara-wallpaper-generator/SKILL.md), start in the repository root with Node.js 22 or later. Use a full-resolution photo for 4K output.
+
+```sh
+skill=skills/sitara-wallpaper-generator
+npm ci --prefix "$skill"
+node "$skill/scripts/render_wallpaper.mjs" board.png \
+  --scan rendered/spots.json --marks rendered/inspection.png --output rendered/framed.png
+```
+
+Review the marked photo and keep only confirmed particles in `rendered/spots.json`. Use the same source and crop to apply those repairs.
+
+```sh
+node "$skill/scripts/render_wallpaper.mjs" board.png \
+  --spots rendered/spots.json --output rendered/wallpaper.png
+```
 
 ## Sitara demo thumbnails
 

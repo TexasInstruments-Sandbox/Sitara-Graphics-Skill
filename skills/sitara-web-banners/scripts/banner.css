@@ -32,7 +32,7 @@ section {
   transform: var(--projection);
   transform-origin: top left;
   border: 1.4rem solid color-mix(in srgb, var(--rim) 65%, transparent);
-  border-radius: 17rem;
+  border-radius: 10rem;
   background: linear-gradient(115deg, #ffffff09, transparent 47%, #ffffff05), var(--glass);
   backdrop-filter: blur(6rem);
   box-shadow: 0 16rem 38rem #0005, 0 0 10rem var(--light),
@@ -41,25 +41,104 @@ section {
   overflow: hidden;
 }
 header {
-  position: relative;
+  display: grid;
+  grid-template-columns: 121rem 1fr 121rem;
+  align-items: center;
   height: 51rem;
-  line-height: 51rem;
   text-align: center;
-  font-size: 21rem;
+  font: 600 20rem/1.25 system-ui, sans-serif;
   color: #e2eaef;
   background: var(--title);
   border-bottom: 1rem solid #ffffff1c;
 }
-header::before {
-  content: "";
-  position: absolute;
-  left: 22rem;
-  top: 17rem;
-  width: 16rem;
-  height: 16rem;
+.caption { min-width: 0; }
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 11rem;
+  padding-right: 16rem;
+}
+svg {
+  width: 22rem;
+  height: 22rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.terminal {
+  margin-left: 17rem;
+  width: 29rem;
+  height: 23rem;
+  border: 1.8rem solid;
+  border-radius: 3rem;
+  background: #0003;
+}
+
+/* Plasma and Konsole */
+[data-desktop=kde] section { border-radius: 8rem 8rem 4rem 4rem; }
+[data-desktop=kde] header {
+  color: #eff0f1;
+  background: #2a2e32;
+  border-bottom: 2rem solid #3daee9;
+  font-weight: 500;
+}
+[data-desktop=kde] .terminal {
+  height: 27rem;
+  border: 1.5rem solid #8095a4;
+  border-top: 5rem solid #3daee9;
+  background: #16191c;
+}
+[data-desktop=kde] .controls svg { stroke-width: 1.7; }
+
+/* GNOME Console */
+[data-desktop=gnome] section { border-radius: 16rem; }
+[data-desktop=gnome] header {
+  color: #fafafa;
+  background: #303030;
+  font-weight: 700;
+  border-color: #111;
+}
+[data-desktop=gnome] .controls { padding-right: 10rem; gap: 12rem; }
+[data-desktop=gnome] svg { stroke-width: 2.35; }
+.new-tab { margin-left: 16rem; width: 25rem; height: 25rem; }
+.menu { border-right: 1rem solid #ffffff32; width: 35rem; padding-right: 12rem; }
+[data-desktop=gnome] .close {
+  width: 31rem;
+  height: 31rem;
+  padding: 6rem;
   border-radius: 50%;
-  background: #ff625b;
-  box-shadow: 26rem 0 #ffbf3e, 52rem 0 #31ce65;
+  background: #ffffff21;
+}
+
+/* Xfce */
+[data-desktop=xfce] section { border-radius: 4rem 4rem 1rem 1rem; }
+[data-desktop=xfce] header {
+  color: white;
+  text-shadow: 0 1rem 2rem #000b;
+  background: linear-gradient(#536374, #344351);
+  box-shadow: inset 0 1rem #ffffff4d;
+  border-color: #19212b;
+}
+[data-desktop=xfce] .terminal {
+  border-color: #c6dcee;
+  border-radius: 1rem;
+  background: linear-gradient(#4387b9, #134265);
+  box-shadow: 0 2rem 3rem #0007;
+}
+[data-desktop=xfce] .controls { padding-right: 11rem; gap: 5rem; }
+[data-desktop=xfce] .controls svg {
+  width: 27rem;
+  height: 25rem;
+  padding: 2rem;
+  border: 1rem solid #14212cc2;
+  border-radius: 3rem;
+  background: linear-gradient(#ffffff26, #0002);
+  box-shadow: inset 0 1rem #ffffff50, 0 1rem #ffffff26;
+  stroke-width: 2.6;
+  stroke-linecap: square;
 }
 .rows {
   height: calc(100% - 51rem);

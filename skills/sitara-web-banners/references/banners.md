@@ -18,6 +18,18 @@ Place the board predominantly on the right. For an oblique view, use a soft cont
 
 Keep the resulting clean board composition as a local PNG. The renderer expects a finished 7:3 image. Compose other aspect ratios separately with the same layer order to avoid stretching the PCB. Use [clean.png](../assets/am625/clean.png), [lab.png](../assets/am625/lab.png) or [bench.png](../assets/am625/bench.png) to try the layouts before preparing another board.
 
+## Desktop controls
+
+![Linux, KDE Plasma, GNOME and Xfce terminal title bars](../examples/desktop-styles.png)
+
+The default Linux header has a terminal icon on the left and three monochrome window controls on the right. Use `--desktop kde` for a Plasma-style blue accent and chevrons, `--desktop gnome` for a header with new tab, search, menu and close actions, or `--desktop xfce` for compact beveled buttons. These are illustrative themes. The desktop choice changes only the window framing and applies to both panes.
+
+Save the choice in the scene as a top-level `"desktop": "gnome"` alongside `layout`, or override it on the command line.
+
+```sh
+python3 scripts/render_banner.py assets/am625/socketcan.json --desktop kde --output rendered/kde.html
+```
+
 ## Edit the session
 
 Duplicate a scene JSON and its background into your work folder. Set `background` to the adjacent PNG filename, or override it with `--background`. Choose the `layout` from the table using its scene name without the extension. Change `description` to match the new content. Put the larger window first in `panels`. Omit the second panel for a single terminal.

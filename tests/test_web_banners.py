@@ -21,15 +21,21 @@ class Banner(HTMLParser):
     def __init__(self, output):
         super().__init__()
         self.titles, self.images, self.scripts = [], [], []
+        self.desktop, self.icons = None, []
         self.rows = []
         self.current = None
         self.feed(output.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
-        if tag == "header":
+        if tag == "main":
+            self.desktop = dict(attrs)["data-desktop"]
+        elif tag == "header":
+            self.icons.append([])
             self.current = self.titles
             self.current.append("")
+        elif tag == "svg":
+            self.icons[-1].append(dict(attrs)["class"])
         elif tag == "div" and "rows" not in dict(attrs).get("class", "").split():
             self.current = self.rows
             self.current.append("")
@@ -90,10 +96,44 @@ class BannerTest(unittest.TestCase):
         self.assertEqual(banner.titles, [title])
         self.assertEqual(banner.rows, [">>> " + command, "", output])
 
+    def test_desktop_controls_preserve_transcript_and_cli_overrides_scene(self):
+        source = ASSETS / "socketcan.json"
+        self.render(source, self.html)
+        default = Banner(self.html)
+        classic = ["terminal", "minimize", "maximize", "close"]
+        self.assertEqual(default.desktop, "linux")
+        self.assertEqual(default.icons, [classic, classic])
+        scene = self.root / "session.json"
+        data = json.loads(source.read_text(encoding="utf-8"))
+        data["desktop"] = "gnome"
+        scene.write_text(json.dumps(data), encoding="utf-8")
+        for desktop, icons in (("gnome", ["new-tab", "search", "menu", "close"]),
+                               ("kde", ["terminal", "down", "up", "close"]),
+                               ("xfce", classic)):
+            with self.subTest(desktop=desktop):
+                flags = [] if desktop == "gnome" else ["--desktop", desktop]
+                self.render(scene, self.html, "--background", ASSETS / "bench.png", *flags)
+                banner = Banner(self.html)
+                self.assertEqual(banner.desktop, desktop)
+                self.assertEqual(banner.icons, [icons, icons])
+                self.assertEqual(banner.titles, default.titles)
+                self.assertEqual(banner.rows, default.rows)
+
+    def test_invalid_desktop_is_rejected_before_export(self):
+        source = ASSETS / "closeup.json"
+        scene = self.root / "bad.json"
+        data = json.loads(source.read_text(encoding="utf-8"))
+        data["desktop"] = '"><script>invalid</script>'
+        scene.write_text(json.dumps(data), encoding="utf-8")
+        result = self.render(scene, self.html, "--background", ASSETS / "clean.png", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"desktop", result.stderr)
+        self.assertFalse(self.html.exists())
+
     def test_clean_export_and_input_protection(self):
         scene = ASSETS / "closeup.json"
         output = self.root / "copy.png"
-        self.render(scene, output, "--clean")
+        self.render(scene, output, "--clean", "--desktop", "kde")
         original = (ASSETS / "clean.png").read_bytes()
         self.assertEqual(output.read_bytes(), original)
         result = self.render(scene, output, "--background", output, "--clean", check=False)

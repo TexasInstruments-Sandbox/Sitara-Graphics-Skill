@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 
 SVG_NS = "http://www.w3.org/2000/svg"
 FONT = "'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
-TITLE_FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+TITLE_FONT = "system-ui,'Noto Sans','DejaVu Sans',sans-serif"
+DESKTOPS = ("linux", "kde", "gnome", "xfce")
 FONT_SIZE = 20
 CELL = 12
 ROW = 29
@@ -17,7 +18,6 @@ BAR = 40
 PADDING = 22
 MARGIN = 24
 GAP = 26
-RADIUS = 13
 OUTPUT = "#e0dfd8"
 PROMPT = "#65d6cb"
 COMMAND = "#f4ecd7"
@@ -169,8 +169,12 @@ def final_cursor(rows):
     return columns(rows[-1].text), len(rows) - 1
 
 
-def draw_definitions(root):
+def draw_definitions(root, desktop):
     defs = svg(root, "defs")
+    if desktop == "xfce":
+        title = svg(defs, "linearGradient", id="xfce-header", x2="0%", y2="100%")
+        svg(title, "stop", offset="0%", stop_color="#536374")
+        svg(title, "stop", offset="100%", stop_color="#344351")
     gradient = svg(defs, "linearGradient", id="terminal-background", x2="100%", y2="100%")
     svg(gradient, "stop", offset="0%", stop_color="#090c10")
     svg(gradient, "stop", offset="100%", stop_color="#181e27")
@@ -189,19 +193,60 @@ def draw_definitions(root):
 """
 
 
-def draw_window(parent, title, x, width, height):
+def header_width(title):
+    # Keep the title centered clear of the controls, including wide label text.
+    width = 0
+    for char in title:
+        advance = 7 if char == " " else 17 if char in "MWwm@" else 14 if char.isupper() else 11
+        width += advance * character_columns(char)
+    return width + 2 * 106
+
+
+def draw_controls(parent, width, desktop):
+    icons = svg(parent, "g", fill="none", stroke="#dee5ed", stroke_width=1.6,
+                stroke_linecap="round", stroke_linejoin="round", aria_hidden="true")
+    right = svg(icons, "g", transform=f"translate({width - 21} 20)")
+    if desktop == "gnome":
+        svg(icons, "rect", x=14, y=12, width=16, height=16, rx=3)
+        svg(icons, "path", d="M18 20h8 M22 16v8")
+        svg(right, "circle", cx=-66, cy=-1.5, r=5.5)
+        svg(right, "path", d="M-62 2.5l4 4 M-45 -5h12 M-45 0h12 M-45 5h12")
+        svg(right, "path", d="M-21 -9v18", stroke="#666")
+        svg(right, "circle", cx=0, cy=0, r=12, stroke="none", fill="#505050")
+    else:
+        color = {"linux": "none", "kde": "#25465b", "xfce": "#296394"}[desktop]
+        svg(icons, "rect", x=13, y=12, width=20, height=16, rx=1 if desktop == "xfce" else 3,
+            stroke="#54bdf6" if desktop == "kde" else "#c0d1df", fill=color)
+        svg(icons, "path", d="M17 17l3 3 -3 3 M23 23h5")
+        if desktop == "kde":
+            svg(right, "path", d="M-61 -2l5 5 5 -5 M-33 2l5 -5 5 5")
+        else:
+            if desktop == "xfce":
+                for x in (-56, -28, 0):
+                    svg(right, "rect", x=x - 10, y=-10, width=20, height=20, rx=2,
+                        stroke="#212f3b", fill="#495c70", stroke_width=1)
+                    svg(right, "path", d=f"M{x - 9} 8v-17h17", stroke="#8da1b3", stroke_width=1)
+            svg(right, "path", d="M-61 4h10 M-32.5 -4.5h9v9h-9z")
+    svg(right, "path", d="M-4 -4l8 8 M-4 4l8 -8")
+
+
+def draw_window(parent, title, x, width, height, desktop):
+    radius, color = {
+        "linux": (9, "#161b22"), "kde": (7, "#2a2e32"),
+        "gnome": (13, "#303030"), "xfce": (5, "url(#xfce-header)"),
+    }[desktop]
     group = svg(parent, "g", transform=f"translate({x} {MARGIN})")
-    svg(group, "rect", width=width, height=height, rx=RADIUS, fill="#0d1117",
+    svg(group, "rect", width=width, height=height, rx=radius, fill="#0d1117",
         filter="url(#terminal-shadow)")
-    header = (f"M0 {BAR} V{RADIUS} Q0 0 {RADIUS} 0 H{width - RADIUS} "
-              f"Q{width} 0 {width} {RADIUS} V{BAR} Z")
-    svg(group, "path", d=header, fill="#161b22")
-    svg(group, "rect", width=width, height=height, rx=RADIUS, fill="none", stroke="#333c46")
-    svg(group, "line", x1=0, x2=width, y1=BAR, y2=BAR, stroke="#333c46")
-    for offset, color in enumerate(("#ff655c", "#ffbd42", "#38c955")):
-        svg(group, "circle", cx=PADDING + 19 * offset, cy=BAR / 2, r=5, fill=color)
-    svg(group, "text", x=width / 2, y=25, fill="#a4adb7", text_anchor="middle",
-        font_family=TITLE_FONT, font_size=15).text = title
+    header = (f"M0 {BAR} V{radius} Q0 0 {radius} 0 H{width - radius} "
+              f"Q{width} 0 {width} {radius} V{BAR} Z")
+    svg(group, "path", d=header, fill=color)
+    svg(group, "rect", width=width, height=height, rx=radius, fill="none", stroke="#333c46")
+    svg(group, "line", x1=0, x2=width, y1=BAR, y2=BAR,
+        stroke="#3daee9" if desktop == "kde" else "#333c46")
+    draw_controls(group, width, desktop)
+    svg(group, "text", x=width / 2, y=25, fill="#e2e8ef", text_anchor="middle",
+        font_family=TITLE_FONT, font_size=15, font_weight=600).text = title
     return svg(group, "g", font_family=FONT, font_size=FONT_SIZE, font_variant_ligatures="none")
 
 
@@ -259,10 +304,12 @@ def indent_without_text_spaces(root):
             node.tail = tail
 
 
-def render_svg(panels, *, animate=False, cursor="steady", speed=24):
+def render_svg(panels, *, animate=False, cursor="steady", speed=24, desktop="linux"):
     """Render one or two windows, optionally typing commands and replaying output."""
     if len(panels) not in (1, 2):
         raise ValueError("terminal artwork needs one or two panels")
+    if desktop not in DESKTOPS:
+        raise ValueError(f"unknown terminal desktop: {desktop}")
     if cursor not in ("none", "steady", "blink"):
         raise ValueError("cursor must be none, steady, or blink")
     if animate and (not isinstance(speed, (int, float)) or not math.isfinite(speed) or speed <= 0):
@@ -274,8 +321,7 @@ def render_svg(panels, *, animate=False, cursor="steady", speed=24):
     for panel, rows in zip(panels, sessions):
         transcript_columns = max((columns(row.text) for row in rows), default=0)
         text_width = (transcript_columns + (cursor != "none")) * CELL + 2 * PADDING
-        title_width = columns(panel["title"]) * 10 + 152
-        widths.append(max(240, text_width, title_width))
+        widths.append(max(240, text_width, header_width(panel["title"])))
         row_counts.append(max(len(rows), final_cursor(rows)[1] + 1 if cursor != "none" else 0, 1))
 
     window_height = baseline(max(row_counts) - 1) + PADDING
@@ -290,14 +336,14 @@ def render_svg(panels, *, animate=False, cursor="steady", speed=24):
         panel["title"] + "\n" + "\n".join(row.text for row in rows)
         for panel, rows in zip(panels, sessions)
     )
-    draw_definitions(root)
+    draw_definitions(root, desktop)
     for paint in ("background", "cool", "warm"):
         svg(root, "rect", width=width, height=height, rx=18, fill=f"url(#terminal-{paint})")
 
     x = MARGIN
     durations = []
     for panel, rows, panel_width in zip(panels, sessions, widths):
-        content = draw_window(root, panel["title"], x, panel_width, window_height)
+        content = draw_window(root, panel["title"], x, panel_width, window_height, desktop)
         durations.append(draw_session(content, rows, animate, cursor, speed))
         x += panel_width + GAP
     root.set("data-duration", seconds(max(durations))[:-1])
