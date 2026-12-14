@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Measure components · Sitara Board Explorer</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{font:16px/1.45 "Helvetica Neue",Arial,sans-serif;color:#151618}
+header{display:flex;gap:18px;align-items:center;padding:16px 25px;border-bottom:1px solid #d4d6d9}
+strong{font-size:24px;color:#c00;border-right:1px solid #ccc;padding-right:18px}
+h1{font-size:22px}
+main{display:grid;grid-template-columns:1fr clamp(310px,32vw,430px)}
+section{background:radial-gradient(circle,#c6cbd0 .8px,transparent 1px) center/18px 18px,#f5f6f7;
+  display:grid;place-items:center;min-width:0;height:calc(100dvh - 68px);padding:15px;position:sticky;top:0}
+#surface{position:relative;padding:0;border:none;background:transparent;cursor:crosshair;max-width:100%;display:block}
+#surface img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 100px)}
+#cross{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:21px;height:21px;
+  border:2px solid #fff;box-shadow:0 0 0 2px #c00;pointer-events:none;background:radial-gradient(circle,#c00 2px,transparent 3px)}
+aside{padding:20px;border-left:1px solid #d4d6d9}
+h2{font-size:18px;margin:18px 0 6px}
+input,textarea{width:100%;accent-color:#c00}
+textarea{display:block;border:1px solid #bcbec3;border-radius:5px;padding:9px;font:14px/1.4 monospace;resize:vertical}
+#crop{position:relative;width:100%;aspect-ratio:1.32;background:#e8ebee;overflow:hidden;border-radius:6px;margin-top:16px}
+#crop img{position:absolute;display:block}
+@media(max-width:700px){main{display:block}section{position:relative;height:55svh}#surface img{max-height:calc(55svh - 30px)}}
+</style>
+<header><strong>Sitara</strong><h1>Measure components</h1></header>
+<main>
+  <section><button id="surface" aria-label="Choose a point on the photograph. Use arrow keys for fine adjustment."><img src="@@IMAGE@@" alt="Board to measure" draggable="false"><span id="cross"></span></button></section>
+  <aside>
+    <p>Select the center of a component. Use the arrow keys for single pixels or hold Shift for ten. Adjust the close-up and transfer the values into your board JSON.</p>
+    <div id="crop"><img alt="Detail preview"></div>
+    <h2><label for="width">Detail width in pixels</label></h2>
+    <input id="width" type="range" min="1">
+    <h2><label for="point">Component coordinates</label></h2>
+    <textarea rows="2" id="point" readonly></textarea>
+    <h2><label for="identity">Image properties</label></h2>
+    <textarea rows="9" id="identity" readonly></textarea>
+  </aside>
+</main>
+<script>
+const $ = s=>document.querySelector(s);
+const info = @@INFO@@;
+const target = $('#surface'), size = $('#width'), detail = $('#crop img');
+const {width:w, height:h} = info;
+const clamp = (n,last)=>Math.max(0,Math.min(n,last));
+let x = Math.floor(w/2), y = Math.floor(h/2);
+detail.src = $('#surface img').src;
+size.max = w;
+size.value = Math.max(1,Math.round(w*.32));
+$('#identity').value = JSON.stringify(info,null,2);
+for (const area of document.querySelectorAll('textarea')) area.onclick = () => area.select();
+function show() {
+  const detailWidth = Number(size.value), height = detailWidth / 1.32;
+  $('#cross').style.left = 100*x/w+'%';
+  $('#cross').style.top = 100*y/h+'%';
+  $('#point').value = JSON.stringify({x,y,detailWidth});
+  detail.style.width = 100*w/detailWidth+'%';
+  detail.style.left = -100*clamp(x-detailWidth/2,w-detailWidth)/detailWidth+'%';
+  detail.style.top = -100*clamp(y-height/2,h-height)/height+'%';
+}
+target.onclick = e=>{
+  if (!e.detail) return;
+  const r = target.getBoundingClientRect();
+  x = clamp(Math.round((e.clientX-r.left)*w/r.width),w-1);
+  y = clamp(Math.round((e.clientY-r.top)*h/r.height),h-1);
+  show();
+};
+target.onkeydown = e=>{
+  const direction = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if (!direction) return;
+  e.preventDefault();
+  const step = e.shiftKey ? 10 : 1;
+  x = clamp(x+step*direction[0],w-1);
+  y = clamp(y+step*direction[1],h-1);
+  show();
+};
+size.oninput = show;
+show();
+</script>
+</html>

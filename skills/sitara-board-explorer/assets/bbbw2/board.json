@@ -1,0 +1,89 @@
+{
+  "name": "BeagleBone Black Wireless 2",
+  "revision": "Photographed sample · PCB revision unconfirmed",
+  "image": {
+    "file": "board.png",
+    "width": 1309,
+    "height": 2048,
+    "sha256": "daf3bc0741fa6b60c98c473038a748ec0a6e09f3d9bec69ecc9620abf3a0ca15",
+    "alt": "Top view of the BeagleBone Black Wireless 2 with Ethernet at the top, USB at the bottom, P9 on the left and P8 on the right."
+  },
+  "components": [
+    {
+      "id": "am6254", "name": "Sitara AM6254", "category": "Processor",
+      "keywords": "cpu soc linux arm cortex-a53",
+      "x": 639, "y": 1105, "detailWidth": 406,
+      "description": "Runs Linux on four Arm Cortex-A53 cores. The processor sits between the two expansion headers.",
+      "links": [
+        {"label": "AM625 product page", "url": "https://www.ti.com/product/AM625"},
+        {"label": "AM62x data sheet", "url": "https://www.ti.com/lit/ds/symlink/am625.pdf#page=7"}
+      ]
+    },
+    {
+      "id": "ethernet-phy", "name": "Ethernet PHY", "category": "Networking",
+      "keywords": "DP83867IR transceiver",
+      "x": 725, "y": 676, "detailWidth": 313,
+      "description": "The TI DP83867IR converts digital Ethernet data to electrical signals for the cable and back again. Look directly below the Ethernet jack.",
+      "links": [{"label": "DP83867IR product page", "url": "https://www.ti.com/product/DP83867IR"}]
+    },
+    {
+      "id": "emmc", "name": "eMMC storage", "category": "Nonvolatile storage",
+      "keywords": "Kingston EMMC16G-MW28 flash",
+      "x": 934, "y": 1388, "detailWidth": 416,
+      "description": "This Kingston flash package retains files when power is off. Its EMMC16G-MW28 marking identifies the 16 GB device on this sample.",
+      "links": [{"label": "Kingston eMMC catalog", "url": "https://www.kingston.com/en/embedded/emmc-embedded-flash"}]
+    },
+    {
+      "id": "ddr4", "name": "DDR4 memory", "category": "Working memory",
+      "keywords": "Kingston DRAM RAM",
+      "x": 602, "y": 1467, "detailWidth": 384,
+      "description": "Linux and running applications use this Kingston memory for temporary data. The rectangular package below the processor has its lettering upside down in this view.",
+      "links": [{"label": "Kingston DRAM catalog", "url": "https://www.kingston.com/en/embedded/embedded-dram"}]
+    },
+    {
+      "id": "ethernet", "name": "Ethernet jack", "category": "Networking",
+      "keywords": "RJ45 LAN",
+      "x": 713, "y": 317, "detailWidth": 636,
+      "description": "The metal RJ45 socket at the top edge accepts a wired network cable. The smaller chip just below the socket handles the physical link.",
+      "related": "ethernet-phy"
+    },
+    {
+      "id": "usb-host", "name": "USB host", "category": "Peripheral connection",
+      "x": 442, "y": 1800, "detailWidth": 514,
+      "description": "The full-size USB Type-A socket on the lower edge connects peripherals such as a keyboard. The board marks it USB Host."
+    },
+    {
+      "id": "dc-power", "name": "DC power", "category": "Power input",
+      "x": 289, "y": 255, "detailWidth": 494,
+      "description": "The barrel jack at the upper left is marked DC-5V. Confirm polarity and current requirements in the guide for your board revision before choosing a supply."
+    },
+    {
+      "id": "serial", "name": "Serial header", "category": "Serial interface",
+      "keywords": "uart RXD GND TXD",
+      "x": 402, "y": 1446, "detailWidth": 324,
+      "description": "The white three-pin connector sits beside the memory. Its labels read RXD, GND and TXD from top to bottom in this view. Check the board’s logic levels before connecting an adapter."
+    },
+    {
+      "id": "p8", "name": "P8 header", "category": "Expansion",
+      "x": 1156, "y": 1148, "detailWidth": 391, "detailX": 1122, "detailY": 1712,
+      "description": "P8 runs along the right edge. Look for the P8 marking beside the bottom mounting hole. Use the pinout for this exact board revision to identify individual signals.",
+      "related": "p9"
+    },
+    {
+      "id": "p9", "name": "P9 header", "category": "Expansion",
+      "x": 156, "y": 1148, "detailWidth": 391, "detailX": 188, "detailY": 1712,
+      "description": "P9 runs along the left edge, below the power jack. The P9 marking at the bottom distinguishes this row from P8 on the opposite side.",
+      "related": "p8"
+    },
+    {
+      "id": "reset", "name": "Reset button", "category": "Board control",
+      "x": 1150, "y": 332, "detailWidth": 381,
+      "description": "RESET is the rightmost button in the pair beside the Ethernet jack. The neighboring button to its left is marked PWR."
+    },
+    {
+      "id": "leds", "name": "LED bank", "category": "Indicators",
+      "x": 998, "y": 219, "detailWidth": 306,
+      "description": "The four indicators above the PWR button are numbered 3, 2, 1 and 0 from left to right. Check the board configuration before interpreting a blink pattern."
+    }
+  ]
+}

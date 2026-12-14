@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sitara Board Explorer"
+  short_description: "Build an interactive board map and printable guide"
+  default_prompt: "Use $sitara-board-explorer to turn my board photo into an interactive component map and a printable reference guide."

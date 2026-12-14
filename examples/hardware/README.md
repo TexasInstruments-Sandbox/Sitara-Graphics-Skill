@@ -1,5 +1,25 @@
 # Hardware examples
 
+## Board explorer
+
+The BeagleBone Black Wireless 2 example identifies 12 components in the [overhead photograph](../../skills/sitara-board-explorer/assets/bbbw2/board.png). The [source notes](../../skills/sitara-board-explorer/assets/bbbw2/SOURCES.md) distinguish visible features of this sample from manufacturer specifications. The PCB revision is unconfirmed.
+
+[![Interactive map of the BeagleBone Black Wireless 2 with the Sitara processor selected](bbbw2-explorer.png)](bbbw2-explorer.html?raw=1)
+
+**[Download the explorer](bbbw2-explorer.html?raw=1)** and open the saved HTML file in a browser. GitHub shows the source or download page. The map and close-ups work offline. Search for `UART` to find the serial header, or select the Ethernet jack and follow its link to the PHY. Use **Hide markers** for an unobstructed view. **Print guide** always includes the full legend.
+
+[Printable SVG](bbbw2-guide.svg) · [Editable map](../../skills/sitara-board-explorer/assets/bbbw2/board.json) · [Calibrate a new photograph](../../skills/sitara-board-explorer/references/authoring.md)
+
+To rebuild both files from the repository root, use Python 3.11 or later.
+
+```sh
+skill=skills/sitara-board-explorer
+map="$skill/assets/bbbw2/board.json"
+python3 "$skill/scripts/render_explorer.py" "$map" --check
+python3 "$skill/scripts/render_explorer.py" "$map" --output rendered/explorer.html
+python3 "$skill/scripts/render_explorer.py" "$map" --output rendered/guide.svg
+```
+
 ## Product photography
 
 These transparent PNGs show a BeagleBone Black Wireless 2 with a Sitara AM6254. Each angle comes from a different photograph. The examples are reduced previews of the retouched board. Keep the original full-resolution photographs for production.

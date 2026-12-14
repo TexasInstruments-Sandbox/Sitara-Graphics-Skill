@@ -18,6 +18,14 @@ git clone https://github.com/TexasInstruments-Sandbox/Sitara-Graphics-Skill.git
 
 Copy the individual folder from `skills/` into your agent’s skills directory, or point your agent to the folder’s `SKILL.md`. Keep the scripts, assets, and references together. The hardware, terminal, and web banner galleries include commands you can run yourself. The thumbnail generator uses an image editor or generator that accepts reference images.
 
+## Board explorer
+
+Select a numbered component to see its position, a close-up from the same photograph and links to relevant documentation. The [Sitara Board Explorer skill](skills/sitara-board-explorer/SKILL.md) builds an offline HTML file and a printable guide from one editable map.
+
+[![BeagleBone Black Wireless 2 explorer with the AM6254 processor selected and its actual package marking visible](examples/hardware/bbbw2-explorer.png)](examples/hardware/README.md#board-explorer)
+
+[Download the HTML explorer](examples/hardware/bbbw2-explorer.html?raw=1) · [Printable SVG guide](examples/hardware/bbbw2-guide.svg) · [Map another board](skills/sitara-board-explorer/references/authoring.md)
+
 ## Product photography
 
 Turn board photographs into transparent PNGs with the [Sitara Product Photography skill](skills/sitara-product-photography/SKILL.md). These three finishes use the same BeagleBone Black Wireless 2 photograph, crop and transparency.
