@@ -8,7 +8,7 @@
       "lines": [
         {"output": "0 [||||||||||||     39.0%]   Tasks: 72, 106 thr, 2 running"},
         {"output": "1 [||||||||         26.0%]   Load average: 0.68 0.52 0.37"},
-        {"output": "2 [||||||           19.0%]   Uptime: 02:17:05"},
+        {"output": "2 [||||||           19.0%]   Uptime: 128 days, 02:17:05"},
         {"output": "3 [||||             13.0%]"},
         {"output": ""},
         {"output": "  PID USER      PRI  NI   VIRT    RES  S  CPU%  Command"},
