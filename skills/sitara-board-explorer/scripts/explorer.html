@@ -13,9 +13,10 @@
   <header>
     <svg class="chip" aria-hidden="true" viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="24" rx="3"/><path d="M10 0v5m7-5v5m7-5v5M10 29v5m7-5v5m7-5v5M0 10h5m-5 7h5m-5 7h5M29 10h5m-5 7h5m-5 7h5"/></svg>
     <strong>Sitara</strong><span>Board explorer</span>
+    <button id="start" hidden aria-haspopup="dialog">Get started</button>
     <button id="print" aria-label="Print guide"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg><span>Print guide</span></button>
   </header>
-  <h1>@@NAME@@</h1>
+  <h1>@@NAME@@<span id="revision" hidden></span></h1>
   <main>
     <nav aria-label="Component index">
       <h2>Components <small id="count"></small></h2>
@@ -27,7 +28,10 @@
       <p id="empty" hidden>No matching components. <button id="clear">Clear search</button></p>
     </nav>
     <section id="stage" aria-label="Interactive board photograph">
-      <div id="plane"><img id="board" draggable="false" alt=""></div>
+      <div id="sides" role="group" aria-label="Board side" hidden>
+        <button id="top">Top</button><button id="bottom">Bottom</button>
+      </div>
+      <div id="plane"><div id="frame"><img id="board" draggable="false" alt=""></div></div>
       <button id="toggle" aria-pressed="true">
         <svg viewBox="0 0 24 24"><path d="M1.5 12Q12 -3.5 22.5 12Q12 27.5 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/><path id="slash" d="M3 3 21 21"/></svg>
         <span>Hide markers</span>
@@ -40,19 +44,27 @@
     </section>
     <aside aria-label="Component detail">
       <div class="step">
-        <strong id="number"></strong><span id="total"></span>
+        <strong id="number"></strong><span id="total"></span><span id="ref" hidden></span>
         <button id="prev" aria-label="Previous component"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
         <button id="next" aria-label="Next component"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
       </div>
       <div id="detail"><img alt="" draggable="false"></div>
       <div class="copy">
-        <div class="heading"><h2 id="part"></h2><p id="category"></p></div>
+        <div class="heading"><h2 id="part"></h2><p id="category"></p><p id="device" hidden></p></div>
         <p id="description"></p>
+        <div id="check" hidden>Linux shell<code></code></div>
         <div id="links"></div>
       </div>
     </aside>
   </main>
   <div id="status" class="sr" role="status"></div>
+  <dialog id="quick" aria-labelledby="quick-title">
+    <div class="quick-header">
+      <h2 id="quick-title">Get started</h2>
+      <button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <ol></ol>
+  </dialog>
 </div>
 <div id="paper">@@GUIDE@@</div>
 <script id="manifest" type="application/json">@@DATA@@</script>

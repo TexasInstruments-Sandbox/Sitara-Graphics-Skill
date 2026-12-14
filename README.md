@@ -20,11 +20,15 @@ Copy the individual folder from `skills/` into your agent’s skills directory, 
 
 ## Board explorer
 
-Select a numbered component to see its position, a close-up from the same photograph and links to relevant documentation. The [Sitara Board Explorer skill](skills/sitara-board-explorer/SKILL.md) builds an offline HTML file and a printable guide from one editable map.
+The [Sitara Board Explorer skill](skills/sitara-board-explorer/SKILL.md) builds an offline HTML map of the main chips, connectors and controls. Switch between top and bottom photographs, search by designator or memory size and follow **Get started** to boot Linux. Printed guides use the same marker numbers on both sides.
+
+[![AM62L Evaluation Module with U28 selected and the top and bottom controls visible](examples/hardware/tmds62levm-explorer.png)](examples/hardware/README.md#am62l-evaluation-module)
+
+[Download the AM62L explorer](examples/hardware/tmds62levm-explorer.html?raw=1) · [Top guide](examples/hardware/tmds62levm-guide-top.svg) · [Bottom and setup guide](examples/hardware/tmds62levm-guide-bottom.svg)
 
 [![BeagleBone Black Wireless 2 explorer with the AM6254 processor selected and its actual package marking visible](examples/hardware/bbbw2-explorer.png)](examples/hardware/README.md#board-explorer)
 
-[Download the HTML explorer](examples/hardware/bbbw2-explorer.html?raw=1) · [Printable SVG guide](examples/hardware/bbbw2-guide.svg) · [Map another board](skills/sitara-board-explorer/references/authoring.md)
+[Download the BeagleBone explorer](examples/hardware/bbbw2-explorer.html?raw=1) · [Printable SVG guide](examples/hardware/bbbw2-guide.svg) · [Map another board](skills/sitara-board-explorer/references/authoring.md)
 
 ## Product photography
 

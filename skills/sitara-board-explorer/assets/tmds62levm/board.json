@@ -1,0 +1,698 @@
+{
+  "name": "AM62L Evaluation Module",
+  "revision": "TMDS62LEVM · PROC181E1-1",
+  "image": {
+    "file": "top.png",
+    "width": 2000,
+    "height": 1125,
+    "sha256": "68e9df4277e3def14b4190ce174a67f6b27e5eb7ecdcd939892a2848869d91d1",
+    "alt": "Top of the AM62L EVM. Ethernet ports at upper right, boot switches at lower left and AM62L processor just right of center.",
+    "frame": {
+      "x": 485,
+      "y": 44,
+      "width": 1080,
+      "height": 1040
+    }
+  },
+  "start": [
+    {
+      "title": "Prepare a Linux microSD card",
+      "description": "Under AM62L-LINUX-SDK, download the tisdk-default-image-am62lxx-evm-*.wic.xz file. Write it to a spare 32 GB or larger microSD card. This erases the card. Disconnect board power and insert the card in J12.",
+      "component": "microsd",
+      "links": [
+        {
+          "label": "Download the AM62L SDK",
+          "url": "https://www.ti.com/tool/AM62L-PROCESSOR-SDK"
+        },
+        {
+          "label": "Write the microSD image",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Overview/Processor_SDK_Linux_create_SD_card.html"
+        }
+      ],
+      "brief": "Flash a spare 32 GB or larger card, then fit it in J12."
+    },
+    {
+      "title": "Select microSD boot with UART backup",
+      "description": "Disconnect board power. On SW2, turn positions 2, 3 and 4 ON. On SW4, turn positions 1, 2 and 7 ON. Leave all other positions OFF, including every position on SW3. Follow each bank’s printed numbers and ON mark.",
+      "component": "boot-mode",
+      "links": [
+        {
+          "label": "Check the switch diagram",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=14"
+        }
+      ],
+      "brief": "Power off. ON at SW2 2/3/4 and SW4 1/2/7. All else OFF."
+    },
+    {
+      "title": "Open the serial console",
+      "description": "Connect the upper Micro-B port to your computer with a data cable. Select the first of four FTDI ports. Use 115200 baud, 8 data bits, no parity, 1 stop bit and no flow control.",
+      "component": "console",
+      "links": [
+        {
+          "label": "TI quick start",
+          "url": "https://dev.ti.com/tirex/content/tirex-product-tree/processors-devtools/am62lx_evm_quick_start_guide.html"
+        }
+      ],
+      "brief": "J7 · First FTDI port · 115200 8N1 · Flow control off"
+    },
+    {
+      "title": "Apply power and watch Linux start",
+      "description": "For the graphical demo, connect a monitor at J13 and a mouse at J15 first. Plug a recommended USB-C PD supply into J17. Watch for the boot log on the serial console. At the Linux prompt run uname -m and look for aarch64.",
+      "component": "usb-power",
+      "links": [
+        {
+          "label": "Power adapters",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=9"
+        },
+        {
+          "label": "Run the LVGL demo",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Demo_User_Guides/TI_LVGL_Demo_User_Guide.html"
+        }
+      ],
+      "brief": "Connect USB-C PD at J17 last. Check J7 for boot logs."
+    },
+    {
+      "title": "Start developing",
+      "description": "Use the Linux SDK guide to set up your host and cross-compiler. For a custom system image, follow the Yocto build guide. The FreeRTOS example offers a separate starting point for real-time applications.",
+      "component": "am62l",
+      "links": [
+        {
+          "label": "Start with embedded Linux",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/devices/AM62LX/linux/Overview_Getting_Started_Guide.html"
+        },
+        {
+          "label": "Build with Yocto",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Overview_Building_the_SDK.html"
+        },
+        {
+          "label": "FreeRTOS Hello World",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_HELLO_WORLD.html"
+        }
+      ],
+      "brief": "Find the SDK and tutorials at ti.com/tool/AM62L-PROCESSOR-SDK."
+    }
+  ],
+  "components": [
+    {
+      "id": "am62l",
+      "name": "Sitara AM62L",
+      "designator": "U28",
+      "category": "Processor",
+      "spec": "2 × Arm Cortex-A53 · Up to 1.25 GHz",
+      "x": 1103,
+      "y": 518,
+      "detailWidth": 245,
+      "description": "Start with TI’s Linux image and check which board the kernel detected. Look for “Texas Instruments AM62L3 Evaluation Module” in the output. Use k3-am62l3-evm.dts to trace the board’s peripherals.",
+      "partNumber": "AM62L32",
+      "keywords": "cpu soc linux a53 am62l3 tmds62levm processor SDK",
+      "command": "cat /proc/device-tree/model && echo",
+      "links": [
+        {
+          "label": "Start with embedded Linux",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/devices/AM62LX/linux/Overview_Getting_Started_Guide.html"
+        },
+        {
+          "label": "Explore the board device tree",
+          "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n20"
+        },
+        {
+          "label": "AM62L product page",
+          "url": "https://www.ti.com/product/AM62L"
+        },
+        {
+          "label": "FreeRTOS Hello World",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_HELLO_WORLD.html"
+        }
+      ]
+    },
+    {
+      "id": "lpddr4",
+      "name": "LPDDR4 memory",
+      "designator": "U29",
+      "category": "Memory",
+      "spec": "2 GB · 16-bit bus · Up to 1600 MT/s",
+      "x": 1245,
+      "y": 515,
+      "detailWidth": 252,
+      "description": "This Micron package holds the working memory for Linux and your applications. MemTotal reports usable RAM after kernel and firmware reservations. TI’s I²C example reads a temperature sensor on the board.",
+      "partNumber": "MT53E1G16D1ZW-046 WT:C",
+      "keywords": "ram ddr dram Micron 16 Gbit",
+      "command": "grep MemTotal /proc/meminfo",
+      "links": [
+        {
+          "label": "LPDDR4 interface",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=31"
+        },
+        {
+          "label": "Read an I²C temperature sensor",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_DRIVERS_I2C_TEMPERATURE.html"
+        }
+      ]
+    },
+    {
+      "id": "emmc",
+      "name": "eMMC storage",
+      "designator": "U42",
+      "category": "Storage",
+      "spec": "32 GB · MMC0 · 8-bit HS200",
+      "x": 1248,
+      "y": 623,
+      "detailWidth": 244,
+      "description": "The soldered Micron eMMC can hold a bootloader, kernel and root filesystem. Boot from microSD first. Check the device names, sizes and mount points before choosing a target for an image.",
+      "partNumber": "MTFC32GBCAQTC-IT",
+      "command": "lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS",
+      "keywords": "nand managed flash internal mmcblk Micron",
+      "related": "microsd",
+      "links": [
+        {
+          "label": "eMMC wiring and modes",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=33"
+        },
+        {
+          "label": "MMC0 and MMC1 configuration",
+          "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n646"
+        }
+      ]
+    },
+    {
+      "id": "serial-flash",
+      "name": "Serial flash",
+      "designator": "U34 / U35",
+      "category": "Boot storage",
+      "spec": "64 MiB OSPI NOR · 128 MiB QSPI NAND",
+      "x": 949,
+      "y": 560,
+      "detailWidth": 241,
+      "description": "The left package, U34, is a 512 Mbit NOR device on OSPI0 chip select 0. U35 on the right is a 1 Gbit NAND device on chip select 3. Check the MTD partitions exposed by your kernel before planning a flash layout.",
+      "partNumber": "S28HS512TGABHM013 / W25N01JWTBAG",
+      "command": "cat /proc/mtd",
+      "keywords": "512 Mbit 1 Gbit boot MTD Winbond Cypress SPI",
+      "links": [
+        {
+          "label": "NOR partition map",
+          "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n671"
+        },
+        {
+          "label": "NAND partition map",
+          "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n729"
+        },
+        {
+          "label": "Serial flash interfaces",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=32"
+        }
+      ]
+    },
+    {
+      "id": "microsd",
+      "name": "microSD slot",
+      "designator": "J12",
+      "category": "Removable storage",
+      "spec": "MMC1 · 4-bit SD · UHS-I",
+      "x": 1437,
+      "y": 542,
+      "detailWidth": 278,
+      "description": "Write the AM62L Linux image to a spare microSD card. A 32 GB or larger card fits TI’s LVGL demo. With power disconnected, insert the card in J12, directly above the USB-A socket, and set the boot switches.",
+      "related": "boot-mode",
+      "keywords": "sd card boot mmcblk wic",
+      "links": [
+        {
+          "label": "Write the microSD image",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Overview/Processor_SDK_Linux_create_SD_card.html"
+        },
+        {
+          "label": "Run the LVGL demo",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Demo_User_Guides/TI_LVGL_Demo_User_Guide.html"
+        },
+        {
+          "label": "SD card interface",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=34"
+        }
+      ]
+    },
+    {
+      "id": "boot-mode",
+      "name": "Boot switches",
+      "designator": "SW2–SW4",
+      "category": "Boot selection",
+      "spec": "microSD first · UART backup · 0x0E43",
+      "x": 648,
+      "y": 691,
+      "detailWidth": 320,
+      "description": "Disconnect power. Read each bank in increasing printed switch order, starting at 1. Turn ON SW2 positions 2, 3 and 4, and SW4 positions 1, 2 and 7. Leave SW3 and all remaining positions OFF. The ROM tries MMC1 first, then UART.",
+      "keywords": "sw2 sw3 sw4 dip switches uart bootmode strap sd",
+      "links": [
+        {
+          "label": "SD boot diagram, figure 2-4",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=14"
+        },
+        {
+          "label": "Decode the boot fields",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=11"
+        }
+      ],
+      "related": "microsd"
+    },
+    {
+      "id": "console",
+      "name": "Serial console",
+      "designator": "J7",
+      "category": "Debug",
+      "spec": "Micro-B · UART0 · 115200 8N1",
+      "x": 561,
+      "y": 257,
+      "detailWidth": 225,
+      "description": "Use a USB data cable in the upper Micro-B port. Open the first of the four FTDI ports with flow control off. Channel A carries the boot log on SoC_UART0. The host powers the bridge, so the console stays connected during an EVM power cycle.",
+      "keywords": "ftdi U5 FT4232HL debug serial ttyUSB0 Linux uart",
+      "links": [
+        {
+          "label": "TI quick start",
+          "url": "https://dev.ti.com/tirex/content/tirex-product-tree/processors-devtools/am62lx_evm_quick_start_guide.html"
+        },
+        {
+          "label": "UART channel assignments",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=25"
+        },
+        {
+          "label": "FreeRTOS UART echo",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_DRIVERS_UART_ECHO.html"
+        }
+      ],
+      "related": "usb-power"
+    },
+    {
+      "id": "usb-power",
+      "name": "USB-C power",
+      "designator": "J17",
+      "category": "Power input",
+      "spec": "Power sink only · USB-C PD",
+      "x": 566,
+      "y": 825,
+      "detailWidth": 215,
+      "description": "Connect a recommended USB-C PD supply to the upper Type-C socket after setting the switches and opening the console. Check LD8 for input power, LD5 for negotiation and LD6 for board power good. LD9 can blink as the Linux heartbeat.",
+      "keywords": "type c pwr power supply LD5 LD6 LD8 LD9 gpio0_123 LED",
+      "links": [
+        {
+          "label": "Recommended power adapters",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=9"
+        },
+        {
+          "label": "TI quick start",
+          "url": "https://dev.ti.com/tirex/content/tirex-product-tree/processors-devtools/am62lx_evm_quick_start_guide.html"
+        },
+        {
+          "label": "Blink LD9 with FreeRTOS",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_DRIVERS_GPIO_LED_BLINK.html"
+        }
+      ],
+      "related": "console"
+    },
+    {
+      "id": "usb-dual",
+      "name": "USB-C data",
+      "designator": "J19",
+      "category": "Connectivity",
+      "spec": "USB0 · USB 2.0 dual role",
+      "x": 566,
+      "y": 934,
+      "detailWidth": 208,
+      "description": "The lower Type-C port supports USB device and host operation as well as power delivery. Power the board through J17 to use J19 as a host. The role exposed in Linux depends on the attached device and driver configuration.",
+      "related": "usb-power",
+      "keywords": "drp gadget usb-c type c otg",
+      "links": [
+        {
+          "label": "Type-C data and power roles",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=27"
+        },
+        {
+          "label": "Linux USB role switch",
+          "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n950"
+        }
+      ]
+    },
+    {
+      "id": "usb-host",
+      "name": "USB-A host",
+      "designator": "J15",
+      "category": "Connectivity",
+      "spec": "USB1 · USB 2.0 host",
+      "x": 1450,
+      "y": 664,
+      "detailWidth": 233,
+      "description": "Use this socket for a mouse or keyboard when running a local display demo. Connect the peripheral before boot, then inspect the USB tree if it fails to appear.",
+      "related": "hdmi",
+      "command": "lsusb -t",
+      "keywords": "type a hid hmi mouse keyboard",
+      "links": [
+        {
+          "label": "Run the LVGL demo",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Demo_User_Guides/TI_LVGL_Demo_User_Guide.html"
+        },
+        {
+          "label": "USB host interface",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "hdmi",
+      "name": "HDMI output",
+      "designator": "J13",
+      "category": "Display",
+      "spec": "HDMI Type-A · DPI to HDMI",
+      "x": 566,
+      "y": 567,
+      "detailWidth": 244,
+      "description": "Connect a monitor before applying power to try the Linux LVGL demo. U32 converts the parallel display signals to HDMI. Check which display connectors the DRM driver reports as connected.",
+      "command": "grep -H . /sys/class/drm/card*-*/status",
+      "keywords": "U32 SiI9022 display dss panel hmi",
+      "links": [
+        {
+          "label": "Run the LVGL demo",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Demo_User_Guides/TI_LVGL_Demo_User_Guide.html"
+        },
+        {
+          "label": "Display routing",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=21"
+        }
+      ],
+      "related": "dsi"
+    },
+    {
+      "id": "ethernet-1",
+      "name": "Ethernet 1",
+      "designator": "J9",
+      "category": "Networking",
+      "spec": "RGMII1 · 10/100/1000 Mb/s",
+      "x": 1456,
+      "y": 360,
+      "detailWidth": 316,
+      "description": "The lower RJ45 port connects to CPSW port 1 through U87 on the underside. Plug in a live network cable and compare the link state before and after connection to identify the Linux interface.",
+      "related": "phy-1",
+      "keywords": "networking lan rj45 gigabit cpsw gbe",
+      "command": "ip -br link",
+      "links": [
+        {
+          "label": "Linux CPSW3G driver",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/Network/CPSW3g.html"
+        },
+        {
+          "label": "Ethernet block diagram",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=38"
+        }
+      ]
+    },
+    {
+      "id": "ethernet-2",
+      "name": "Ethernet 2",
+      "designator": "J5",
+      "category": "Networking",
+      "spec": "RGMII2 · 10/100/1000 Mb/s",
+      "x": 1456,
+      "y": 205,
+      "detailWidth": 316,
+      "description": "The upper RJ45 port runs through U71 to CPSW port 2. For a gateway prototype, connect it to a second network and inspect the addresses the Linux image assigned to each interface.",
+      "related": "phy-2",
+      "keywords": "networking lan rj45 gigabit cpsw gbe",
+      "command": "ip -br addr",
+      "links": [
+        {
+          "label": "Linux CPSW3G driver",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/Network/CPSW3g.html"
+        },
+        {
+          "label": "Linux port and PHY assignments",
+          "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n819"
+        }
+      ]
+    },
+    {
+      "id": "mcan",
+      "name": "CAN header",
+      "designator": "J16",
+      "category": "Industrial I/O",
+      "spec": "MCAN0 · Logic-level TX and RX",
+      "x": 1462,
+      "y": 761,
+      "detailWidth": 216,
+      "description": "J16 carries MCAN0. Find MCAN1 at J6 just left of the M.2 slot and MCAN2 at J18 below J16. Use an external CAN transceiver to reach CANH and CANL. Start with TI’s internal loopback example to test the controller without wiring a bus.",
+      "keywords": "J6 J18 MCAN1 MCAN2 CAN FD socketcan",
+      "command": "ip -details link show type can",
+      "links": [
+        {
+          "label": "Use SocketCAN in Linux",
+          "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/MCAN.html"
+        },
+        {
+          "label": "FreeRTOS CAN FD loopback",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_DRIVERS_MCAN_LOOPBACK_INTERRUPT.html"
+        },
+        {
+          "label": "MCAN header connections",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=28"
+        }
+      ],
+      "related": "wireless"
+    },
+    {
+      "id": "jtag",
+      "name": "XDS110 debug",
+      "designator": "J8",
+      "category": "Debug",
+      "spec": "Micro-B · Onboard JTAG probe",
+      "x": 561,
+      "y": 350,
+      "detailWidth": 222,
+      "description": "Use the lower Micro-B connector with Code Composer Studio for breakpoints and single stepping. J10 is the separate 20-pin header for an external probe. Use J7 above J8 for Linux console output.",
+      "related": "console",
+      "keywords": "J10 debugger ccs tm4c1294 emulator U14",
+      "links": [
+        {
+          "label": "JTAG and probe selection",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=22"
+        },
+        {
+          "label": "FreeRTOS Hello World",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/EXAMPLES_HELLO_WORLD.html"
+        }
+      ]
+    },
+    {
+      "id": "expansion",
+      "name": "GPIO headers",
+      "designator": "J2 / J3",
+      "category": "Expansion",
+      "spec": "30 + 10 pins · SPI, I²C, UART and GPIO",
+      "x": 694,
+      "y": 118,
+      "detailWidth": 476,
+      "description": "J2 is the long 30-pin header. J3 adds 10 pins on its right. Find the signal in the connector tables and check the pin multiplexing before assigning it. Several lines share the display path.",
+      "detailX": 752,
+      "detailY": 154,
+      "keywords": "gpio header expansion spi1 spi3 i2c3 uart4",
+      "links": [
+        {
+          "label": "J2 and J3 pin tables",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=50"
+        },
+        {
+          "label": "Configure pins in SysConfig",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/SYSCONFIG_INTRO_PAGE.html"
+        }
+      ],
+      "related": "hdmi"
+    },
+    {
+      "id": "wireless",
+      "name": "Wireless slot",
+      "designator": "J4",
+      "category": "Expansion",
+      "spec": "M.2 Key E · MMC2, UART1 and McASP0",
+      "x": 975,
+      "y": 175,
+      "detailWidth": 290,
+      "description": "Install a compatible Wi-Fi or Bluetooth module here. Wi-Fi uses the four-bit MMC2 SDIO bus. Check UART1 routing before using Bluetooth alongside MCAN1 on J6, since they share processor pins.",
+      "keywords": "wifi wlan bluetooth sdio bt",
+      "links": [
+        {
+          "label": "M.2 Key E interface",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=35"
+        },
+        {
+          "label": "Schematics and BOM (ZIP)",
+          "url": "https://www.ti.com/lit/zip/SPRCAL6"
+        }
+      ],
+      "related": "mcan"
+    },
+    {
+      "id": "adc",
+      "name": "ADC inputs",
+      "designator": "J11",
+      "category": "Analog input",
+      "spec": "4 channels · ADC0_AIN0 to AIN3",
+      "x": 953,
+      "y": 421,
+      "detailWidth": 222,
+      "description": "POT1 feeds pin A01. To sample the onboard trimmer, fit a jumper from A01 to A02 with the board powered off. A02 routes to ADC0_AIN0. Check the ADC driver and channels exposed through Linux IIO.",
+      "keywords": "analog potentiometer POT1 trimmer iio",
+      "command": "grep -H . /sys/bus/iio/devices/iio:device*/name",
+      "links": [
+        {
+          "label": "ADC header diagram",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=30"
+        },
+        {
+          "label": "Schematics and BOM (ZIP)",
+          "url": "https://www.ti.com/lit/zip/SPRCAL6"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Headset jack",
+      "designator": "J20",
+      "category": "Audio",
+      "spec": "Microphone and headphones · McASP0",
+      "x": 1442,
+      "y": 936,
+      "detailWidth": 258,
+      "description": "The stereo codec U60 sits to the left of J20. It carries audio over McASP0 and uses I²C1 address 0x1b for control. List ALSA cards to check if the running image has enabled the codec.",
+      "keywords": "U60 sound mic headphones line in alsa",
+      "command": "cat /proc/asound/cards",
+      "links": [
+        {
+          "label": "Audio codec diagram",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=21"
+        },
+        {
+          "label": "TLV320AIC3106 product page",
+          "url": "https://www.ti.com/product/TLV320AIC3106"
+        }
+      ],
+      "related": "hdmi"
+    },
+    {
+      "id": "buttons",
+      "name": "User buttons",
+      "designator": "SW5–SW7",
+      "category": "User controls",
+      "spec": "SW5 interrupt · SW6 power-on reset · SW7 warm reset",
+      "x": 1196,
+      "y": 932,
+      "detailWidth": 263,
+      "description": "Use the INT button SW5 as a GPIO input for an application. It signals GPIO0_90 when configured for that function. Below it, SW6 asserts PORz and SW7 requests a warm reset. Save your work before resetting the board.",
+      "keywords": "SW5 SW6 SW7 PORz INT RESETz gpio0_90",
+      "detailX": 1178,
+      "detailY": 960,
+      "related": "console",
+      "links": [
+        {
+          "label": "Interrupt and reset signals",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=51"
+        },
+        {
+          "label": "Button locations",
+          "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=6"
+        },
+        {
+          "label": "Configure pins in SysConfig",
+          "url": "https://software-dl.ti.com/mcu-plus-sdk/esd/AM62LX/latest/exports/docs/api_guide_am62lx/SYSCONFIG_INTRO_PAGE.html"
+        }
+      ]
+    }
+  ],
+  "bottom": {
+    "image": {
+      "file": "bottom.png",
+      "width": 2000,
+      "height": 1125,
+      "sha256": "0f93b4f77e5dbb75435bf4207a106e839304a68a5e6384364fbf1c159cafc83a",
+      "alt": "Underside of the AM62L EVM. Ethernet PHYs at upper left, MIPI DSI connector at lower left and power controller at lower right.",
+      "frame": {
+        "x": 485,
+        "y": 44,
+        "width": 1080,
+        "height": 1040
+      }
+    },
+    "components": [
+      {
+        "id": "dsi",
+        "name": "MIPI DSI display",
+        "designator": "J23",
+        "category": "Display",
+        "spec": "22 pins · Four data lanes · I²C0",
+        "x": 727,
+        "y": 769,
+        "detailWidth": 285,
+        "description": "Use this underside socket for a compatible four-lane display. Compare the panel’s pinout, cable orientation, power rails and timing with the connector table before fitting the ribbon cable. Touch and control signals can use the I²C0 bus.",
+        "partNumber": "Molex 5019512230",
+        "related": "hdmi",
+        "keywords": "ribbon fpc lcd panel touchscreen",
+        "links": [
+          {
+            "label": "J23 pinout, table 2-22",
+            "url": "https://www.ti.com/lit/ug/sprujg8b/sprujg8b.pdf#page=19"
+          },
+          {
+            "label": "Schematics and BOM (ZIP)",
+            "url": "https://www.ti.com/lit/zip/SPRCAL6"
+          }
+        ]
+      },
+      {
+        "id": "phy-1",
+        "name": "Ethernet 1 PHY",
+        "designator": "U87",
+        "category": "Networking",
+        "spec": "RGMII1 · MDIO address 0",
+        "x": 717,
+        "y": 378,
+        "detailWidth": 236,
+        "description": "The lower DP83867IR connects the processor’s first Ethernet port to the lower jack, J9. Linux references this device as ethernet-phy@0. Use the port’s network statistics to check for drops or errors.",
+        "partNumber": "DP83867IRRGZ",
+        "related": "ethernet-1",
+        "keywords": "ethernet lan gigabit cpsw port1",
+        "command": "ip -s link",
+        "links": [
+          {
+            "label": "PHY addresses in Linux",
+            "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n834"
+          },
+          {
+            "label": "DP83867IR product page",
+            "url": "https://www.ti.com/product/DP83867IR"
+          }
+        ]
+      },
+      {
+        "id": "phy-2",
+        "name": "Ethernet 2 PHY",
+        "designator": "U71",
+        "category": "Networking",
+        "spec": "RGMII2 · MDIO address 1",
+        "x": 716,
+        "y": 218,
+        "detailWidth": 236,
+        "description": "The upper PHY connects CPSW port 2 to J5. When reviewing a device tree, follow the phy-handle for port 2 to ethernet-phy@1. The MDIO address identifies the physical transceiver independently of the Linux interface name.",
+        "partNumber": "DP83867IRRGZ",
+        "related": "ethernet-2",
+        "keywords": "ethernet lan gigabit cpsw port2",
+        "links": [
+          {
+            "label": "Second Ethernet PHY in Linux",
+            "url": "https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/tree/arch/arm64/boot/dts/ti/k3-am62l3-evm.dts?h=ti-linux-6.12.y#n841"
+          },
+          {
+            "label": "Linux CPSW3G driver",
+            "url": "https://software-dl.ti.com/processor-sdk-linux/esd/AM62LX/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/Network/CPSW3g.html"
+          },
+          {
+            "label": "DP83867IR product page",
+            "url": "https://www.ti.com/product/DP83867IR"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
 interface:
   display_name: "Sitara Board Explorer"
-  short_description: "Build an interactive board map and printable guide"
-  default_prompt: "Use $sitara-board-explorer to turn my board photo into an interactive component map and a printable reference guide."
+  short_description: "Map key chips and connectors on both sides of a board"
+  default_prompt: "Use $sitara-board-explorer to turn my board photos into an interactive guide to the main chips and connectors with designators, developer links and a printable map."

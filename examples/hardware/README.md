@@ -2,6 +2,27 @@
 
 ## Board explorer
 
+### AM62L Evaluation Module
+
+[![Top of the TMDS62LEVM with the processor selected](tmds62levm-explorer.png)](tmds62levm-explorer.html?raw=1)
+
+**[Download the two-sided AM62L explorer](tmds62levm-explorer.html?raw=1)** and open it in a browser. Choose **Get started** for a Linux microSD boot walkthrough. Search `U29` for LPDDR4 or `32 GB` for eMMC. Choose the J9 Ethernet jack and follow its link to the U87 PHY underneath. Search `J23` to locate the display connector. **Print guide** includes both faces and a setup checklist.
+
+[Top SVG](tmds62levm-guide-top.svg) · [Bottom SVG](tmds62levm-guide-bottom.svg) · [Editable map](../../skills/sitara-board-explorer/assets/tmds62levm/board.json) · [TI photographs, design files and verification notes](../../skills/sitara-board-explorer/assets/tmds62levm/SOURCES.md)
+
+To rebuild the example from the repository root, use Python 3.11 or later.
+
+```sh
+skill=skills/sitara-board-explorer
+map="$skill/assets/tmds62levm/board.json"
+python3 "$skill/scripts/render_explorer.py" "$map" --check
+python3 "$skill/scripts/render_explorer.py" "$map" --output rendered/tmds62levm-explorer.html
+python3 "$skill/scripts/render_explorer.py" "$map" --side top --output rendered/tmds62levm-guide-top.svg
+python3 "$skill/scripts/render_explorer.py" "$map" --side bottom --output rendered/tmds62levm-guide-bottom.svg
+```
+
+### BeagleBone Black Wireless 2
+
 The BeagleBone Black Wireless 2 example identifies 12 components in the [overhead photograph](../../skills/sitara-board-explorer/assets/bbbw2/board.png). The [source notes](../../skills/sitara-board-explorer/assets/bbbw2/SOURCES.md) distinguish visible features of this sample from manufacturer specifications. The PCB revision is unconfirmed.
 
 [![Interactive map of the BeagleBone Black Wireless 2 with the Sitara processor selected](bbbw2-explorer.png)](bbbw2-explorer.html?raw=1)
